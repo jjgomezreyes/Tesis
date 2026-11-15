@@ -1,4 +1,6 @@
-data/
+data/*
+!data/raw/
+!data/raw/**
 *.xlsx
 *.csv
 .DS_Store
