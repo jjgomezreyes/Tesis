@@ -164,7 +164,12 @@ se diligenciaba y los de 2026 aún no han tenido tiempo de adicionarse. Se entre
 con 2025; como verificación, se entrena con 2023 y se evalúa con 2024. Se comparan una regresión logística
 sencilla (valor y modalidad), una logística con todas las variables y un gradient boosting
 (\texttt{HistGradientBoostingClassifier}), con pesos de clase balanceados. Se reportan ROC-AUC y PR-AUC con
-intervalos bootstrap de 2\,000 remuestreos y la precisión en los $k$ contratos de mayor riesgo.
+intervalos bootstrap de 2\,000 remuestreos y la precisión en los $k$ contratos de mayor riesgo. La regla para
+elegir el modelo que genera las alertas se fija antes de ver la prueba: se usa la logística sencilla, salvo
+que un modelo más complejo la supere en PR-AUC con un intervalo bootstrap pareado de la diferencia que
+excluya el cero \citep{rudin2019}. Las métricas del gradient boosting pueden variar en la segunda cifra
+decimal entre sistemas operativos, por diferencias numéricas internas de la librería; las de las logísticas
+no cambian.
 \item \textbf{Validador de modalidad} (cuaderno \texttt{07}). Sobre la base unificada, un árbol de decisión
 de profundidad 4 estima la modalidad esperada (cinco grupos) a partir del valor en salarios mínimos, el tipo,
 el sector y la presencia de 80 términos en el objeto. Se entrena con 2012--2021 y se evalúa con 2022--2025.

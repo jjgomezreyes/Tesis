@@ -322,13 +322,14 @@ reentrenarse cada vigencia.
 \fuente{base de ejecución depurada; contratos firmados en 2025 (n~=~\cifra{nPrueba}). Línea gris: azar.}
 \end{figure}
 
-Si un ente de control revisara el 5\,\% de los contratos con mayor riesgo (umbral fijado con los datos de
-entrenamiento), el modelo generaría \cifra{alertasPrueba} alertas en 2025, de las cuales \cifra{cmVP}
+Según la regla de selección (sección~\ref{sec:met-modelos}), las alertas se generan con la
+\cifra{mejorModeloAdiciones}. Si un ente de control revisara el 5\,\% de los contratos con mayor riesgo
+(umbral fijado con los datos de entrenamiento), el modelo generaría \cifra{alertasPrueba} alertas en 2025, de las cuales \cifra{cmVP}
 corresponden a contratos que tuvieron adición (tabla~\ref{tab:confusion}).
 
 \begin{table}[H]
 \centering\small
-\caption{Matriz de confusión del modelo seleccionado, umbral del 5\,\% de mayor riesgo}\label{tab:confusion}
+\caption{Matriz de confusión del modelo de alertas, umbral del 5\,\% de mayor riesgo}\label{tab:confusion}
 \tablainput{t16_confusion_adiciones}
 \fuente{cuaderno \texttt{06\_modelo\_adiciones}, calculada con \texttt{confusion\_matrix}.}
 \end{table}
