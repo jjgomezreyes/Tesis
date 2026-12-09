@@ -86,8 +86,7 @@ Están marcados en rojo en el PDF con **[Pendiente: …]**:
 4. **Leer los desacuerdos del validador**: llenar la columna `lectura` en
    `outputs/tablas/muestra_desacuerdos_validador.csv` (40 contratos).
 5. **Presupuesto anual de Montería en salarios mínimos**, para fijar los umbrales legales de cuantía.
-6. **Referencias de los trabajos de grado** (Rosario, Distrital, UNAD): autores, año y enlace.
-7. **Verificar el IPC** de `src/config.py` contra el anexo de series de empalme del DANE.
+6. **Verificar el IPC** de `src/config.py` contra el anexo de series de empalme del DANE.
 
 ## Datos personales
 
