@@ -21,11 +21,11 @@ estos problemas confunde errores de registro con comportamiento real.
 Portal Anticorrupción de Colombia (PACO), de la Secretaría de Transparencia de la Presidencia, centraliza
 información de contratación y sanciones \citep{paco}, y la guía de banderas rojas de la
 \citet{ocp2024} propone 73 indicadores de riesgo calculables con datos abiertos. Estas herramientas
-operan sobre el agregado nacional y con indicadores fijos. Lo que no está disponible para un municipio
-intermedio como Montería es un sistema que (i) integre y depure su propio histórico de varias
+operan sobre el agregado nacional y con indicadores fijos. Lo que no está disponible para una capital
+departamental como Montería es un sistema que (i) integre y depure su propio histórico de varias
 administraciones, documentando cada corrección, (ii) anticipe qué contratos merecen atención con modelos
-validados en el tiempo, y (iii) explique cada alerta de forma que un auditor la pueda verificar. Ese es el
-aporte de este trabajo.
+validados en el tiempo, y (iii) explique cada alerta de forma que un auditor la pueda verificar, que es el propósito de la
+inteligencia artificial explicable (XAI, por sus siglas en inglés). Ese es el aporte de este trabajo.
 
 \paragraph{Pregunta de investigación.} ¿En qué medida un sistema que integra y depura los registros de
 SECOP~I y SECOP~II de la Alcaldía de Montería (2012--2025) permite (a) medir la calidad y la cobertura de
@@ -38,8 +38,9 @@ sección~\ref{sec:definiciones}); para (b), los efectos estimados del calendario
 intervalos de confianza; para (c), el desempeño de los modelos en años que no vieron al entrenarse,
 comparado con referencias sencillas, y la estabilidad de sus explicaciones.
 
-\paragraph{Alcance.} El periodo de estudio es 2012--2025, que permite comparar cuatro periodos de gobierno;
-el último está incompleto. El cruce con indicadores de bienestar (necesidades básicas insatisfechas, NBI, e
+\paragraph{Alcance.} El periodo de estudio es 2012--2025: se amplió frente al anteproyecto, que planteaba
+2014--2026, porque la base consolidada incluye los dos primeros años de la administración 2012--2015 y
+permite comparar cuatro periodos de gobierno; el último está incompleto. El cruce con indicadores de bienestar (necesidades básicas insatisfechas, NBI, e
 índice de pobreza multidimensional, IPM) se trata como limitación, porque el Departamento Administrativo
 Nacional de Estadística (DANE) solo los publica en el nivel municipal en años censales
 (sección~\ref{sec:limitaciones}).

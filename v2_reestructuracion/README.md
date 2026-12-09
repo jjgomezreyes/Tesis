@@ -88,7 +88,6 @@ Están marcados en rojo en el PDF con **[Pendiente: …]**:
 5. **Presupuesto anual de Montería en salarios mínimos**, para fijar los umbrales legales de cuantía.
 6. **Referencias de los trabajos de grado** (Rosario, Distrital, UNAD): autores, año y enlace.
 7. **Verificar el IPC** de `src/config.py` contra el anexo de series de empalme del DANE.
-8. **Informe de validación técnica** (obs. 5.2): incluirlo como anexo, con quién lo hizo y cuándo.
 
 ## Datos personales
 

@@ -667,9 +667,17 @@
   "texto": "3.80",
   "valor": 3.795880902716742
  },
+ "valorTotalConstanteMM": {
+  "texto": "3\\,795.9",
+  "valor": 3795.880902716742
+ },
  "valorTotalCorriente": {
   "texto": "2.82",
   "valor": 2.81517420629898
+ },
+ "valorTotalCorrienteMM": {
+  "texto": "2\\,815.2",
+  "valor": 2815.17420629898
  },
  "ventanaCatorce": {
   "texto": "5",

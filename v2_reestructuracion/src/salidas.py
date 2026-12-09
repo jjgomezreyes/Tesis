@@ -76,8 +76,12 @@ def escribir_cifras_latex(ruta):
               "\\makeatletter"]
     for k, v in sorted(cifras.items()):
         lineas.append(f"\\@namedef{{cifra@{k}}}{{{v['texto']}}}")
+        # Versión para el abstract en inglés: sin espacio antes del signo de porcentaje
+        lineas.append(f"\\@namedef{{cifraen@{k}}}{{{v['texto'].replace(chr(92) + ',' + chr(92) + '%', chr(92) + '%')}}}")
     lineas += ["\\makeatother",
                "\\newcommand{\\cifra}[1]{\\ifcsname cifra@#1\\endcsname\\csname cifra@#1\\endcsname"
+               "\\else\\textbf{??#1??}\\fi}",
+               "\\newcommand{\\cifraen}[1]{\\ifcsname cifraen@#1\\endcsname\\csname cifraen@#1\\endcsname"
                "\\else\\textbf{??#1??}\\fi}"]
     ruta.write_text("\n".join(lineas) + "\n", encoding="utf-8")
     return len(cifras)

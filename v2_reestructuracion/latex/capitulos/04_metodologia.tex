@@ -4,7 +4,7 @@ El estudio es cuantitativo y de tipo descriptivo-correlacional y predictivo. Se 
 registros disponibles de la Alcaldía de Montería en las dos bases; como hay exclusiones documentadas y
 meses sin cobertura, no se trata de un censo, y los valores $p$ se interpretan como medidas de
 compatibilidad de los datos con las hipótesis nulas bajo los modelos planteados. El proceso sigue las fases
-de CRISP-DM \citep{wirth2000}. El procesamiento se implementó en Python~3.13 \citep{python} con pandas
+de CRISP-DM (\emph{Cross-Industry Standard Process for Data Mining}) \citep{wirth2000}. El procesamiento se implementó en Python~3.13 \citep{python} con pandas
 \citep{mckinney2010,pandas}, scikit-learn \citep{pedregosa2011}, statsmodels \citep{seabold2010} y shap
 \citep{lundberg2017}, en nueve cuadernos de Jupyter que se ejecutan en orden (tabla~\ref{tab:cuadernos}).
 
@@ -40,14 +40,14 @@ anonimizado, que solo se usa para medir concentración y cruzar las bases, y nin
 Variable & Base & Definición y uso \\
 \midrule
 Fecha de firma & Ambas & Fecha de suscripción, leída con formato explícito (sección~\ref{sec:preparacion}). Define el año, el mes y el periodo de gobierno. \\
-Valor & Ambas & Valor inicial pactado, en pesos constantes de diciembre de 2025 (IPC del DANE) y en salarios mínimos (\SMMLV) del año de firma. \\
+Valor & Ambas & Valor inicial pactado, en pesos constantes de diciembre de 2025 (IPC del DANE) y en salarios mínimos mensuales legales vigentes (\SMMLV) del año de firma. \\
 Modalidad & Ambas & Procedimiento de selección: siete categorías estandarizadas, agrupadas en cinco comparables entre bases (anexo~\ref{anx:modalidades}). \\
 Tipo de contrato & Ambas & Prestación de servicios, obra, suministro, interventoría, compraventa, consultoría, arrendamiento, otros. \\
 Sector & Derivada & Asignado por reglas sobre el texto del objeto (sección~\ref{sec:preparacion}); incluye una categoría residual. \\
-Objeto & Ambas & Texto libre, normalizado (minúsculas, sin tildes); en los modelos, TF-IDF \citep{salton1988}. \\
+Objeto & Ambas & Texto libre, normalizado (minúsculas, sin tildes); en los modelos, representado con TF-IDF (frecuencia del término por frecuencia inversa en los documentos) \citep{salton1988}. \\
 Proveedor & Ambas & Identificador anonimizado del documento. \\
 Adición (sí/no) & Ejecución & 1 si el valor adicionado es mayor que cero. Variable objetivo del modelo de adiciones. \\
-Origen de los recursos & Ejecución & Del \emph{primer} registro presupuestal (recursos propios, SGP, mixtos, otros). \\
+Origen de los recursos & Ejecución & Del \emph{primer} registro presupuestal (recursos propios, Sistema General de Participaciones [SGP], mixtos, otros). \\
 Causal & Ejecución & Causal de la contratación (prestación de servicios, mínima cuantía, urgencia manifiesta, etc.). \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Variables de la base de ejecución que no se usan y por qué}} \\
@@ -132,7 +132,8 @@ calcula $z_{s,t}=(p_{s,t}-\bar p_s)/\sigma_s$, donde $\bar p_s$ y $\sigma_s$ son
 estándar de $p_{s,t}$ en el periodo: así el z-score indica si el sector ganó peso en el año y no si el año
 tuvo más contratos.
 
-\paragraph{Calendario político (H2).} Sobre la serie mensual de contratos se estima
+\paragraph{Calendario político (H2).} Sobre la serie mensual de contratos se estima el modelo de la
+ecuación~\eqref{eq:nb}:
 \begin{multline}\label{eq:nb}
 \log E[Y_t] = \beta_0 + \beta_1 t + \beta_2\,\text{ÚltSem}_t + \beta_3\,\text{Garantías}_t + \beta_4\,\text{Previo}_t \\
 + \beta_5\,\text{Local}_t + \beta_6\,\text{SECOPII}_t + \textstyle\sum_{m=2}^{12}\gamma_m D_{m,t},
@@ -143,7 +144,9 @@ fracción de días del mes en el último semestre de un gobierno municipal (juli
 2014, 27 de enero a 17 de junio de 2018 y 29 de enero a 19 de junio de 2022); Previo$_t$, la fracción de
 días en los 14 días anteriores a cada ventana; Local$_t$, la fracción de días en los cuatro meses previos a
 las elecciones locales de octubre de 2015, 2019 y 2023; SECOPII$_t$, 1 desde 2020; y $D_{m,t}$, efectos fijos
-de mes. Se reportan las razones de tasas de incidencia, $\text{IRR}=e^{\beta}$, con errores de Newey--West
+de mes. En las tablas de resultados, estas variables aparecen como ``Último semestre de gobierno'',
+``Ventana de la Ley de Garantías'', ``14 días previos a la ventana'', ``Ventana local (convenios)'' y
+``Cambio a SECOP~II''. Se reportan las razones de tasas de incidencia, $\text{IRR}=e^{\beta}$, con errores de Newey--West
 \citep{newey1987} con \cifra{rezagosHac} rezagos. Como cada efecto descansa en solo tres episodios, se
 compara además cada ventana con las mismas fechas de los años vecinos.
 
@@ -171,9 +174,10 @@ excluya el cero \citep{rudin2019}. Las métricas del gradient boosting pueden va
 decimal entre sistemas operativos, por diferencias numéricas internas de la librería; las de las logísticas
 no cambian.
 \item \textbf{Validador de modalidad} (cuaderno \texttt{07}). Sobre la base unificada, un árbol de decisión
-de profundidad 4 estima la modalidad esperada (cinco grupos) a partir del valor en salarios mínimos, el tipo,
+de profundidad máxima 4 estima la modalidad esperada entre cinco grupos (contratación directa, mínima
+cuantía, selección abreviada, licitación pública y concurso de méritos) a partir del valor en salarios mínimos, el tipo,
 el sector y la presencia de 80 términos en el objeto. Se entrena con 2012--2021 y se evalúa con 2022--2025.
-Se compara con la clase mayoritaria (prueba de McNemar), con un árbol de profundidad 6 y con una regresión
+Se compara con la clase mayoritaria (prueba de McNemar), con un árbol de profundidad máxima 6 y con una regresión
 logística multinomial.
 \item \textbf{Modelo de plazo.} Se retira: la variable disponible es el plazo pactado, que se conoce desde la
 firma, de modo que predecirlo no anticipa ningún riesgo, y las bases no registran prórrogas.

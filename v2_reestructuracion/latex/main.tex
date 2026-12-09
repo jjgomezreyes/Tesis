@@ -107,14 +107,14 @@ Montería (Córdoba, Colombia) entre 2012 y 2025, a partir de los registros del 
 Contratación Pública (SECOP I y SECOP II) y de una base de ejecución contractual. Tras corregir
 \cifra{fechasInvertidas} fechas de firma con el día y el mes invertidos, eliminar \cifra{duplicadosEliminados}
 duplicados reales y expresar los valores en pesos constantes de 2025, la base quedó con
-\cifra{registrosLimpios} contratos por \$\cifra{valorTotalConstante} billones, sin contar las operaciones de
-crédito público. La contratación directa pasó del \cifra{cdPeriodoUno} de los contratos en 2012--2015 al
-\cifra{cdPeriodoCuatro} en 2024--2025. Un modelo binomial negativo mensual muestra que la contratación
+\cifra{registrosLimpios} contratos por \$\cifra{valorTotalConstante} billones de pesos colombianos de 2025, sin contar las
+operaciones de crédito público. La contratación directa pasó del \cifra{cdPeriodoUno} de los contratos en 2012--2015 al
+\cifra{cdPeriodoCuatro} en 2024--2025 (periodo parcial). Un modelo binomial negativo mensual muestra que la contratación
 directa casi desaparece dentro de las ventanas de la Ley de Garantías (\cifra{ventanaCatorce} contratos en
 cada una de las tres) y se adelanta a ellas: en los 14 días previos se firmaron entre
 \cifra{razonPrevioVeintidos} y \cifra{razonPrevioDieciocho} veces más contratos directos que en las mismas
 fechas de los años vecinos. El modelo de riesgo de adición, validado con contratos de 2025 y solo con
-información disponible al firmar, alcanzó una ROC-AUC de \cifra{aucSencilla} y una precisión de
+información disponible al firmar, alcanzó un área bajo la curva ROC (ROC-AUC) de \cifra{aucSencilla} y una precisión de
 \cifra{precCincuentaLogistica} en los 50 contratos de mayor riesgo, frente a una prevalencia de
 \cifra{prevPrueba}; los modelos complejos no superaron a una regresión logística sencilla. El validador de
 modalidad, un árbol de decisión con reglas legibles en salarios mínimos, acertó en el \cifra{accArbol} de
@@ -129,17 +129,17 @@ Montería (Colombia) between 2012 and 2025, using SECOP I and SECOP II records a
 dataset. After correcting \cifra{fechasInvertidas} signing dates with day and month swapped, removing
 \cifra{duplicadosEliminados} true duplicates and expressing values in constant 2025 pesos, the dataset
 holds \cifra{registrosLimpios} contracts worth COP~\cifra{valorTotalConstante} trillion, excluding public
-debt operations. Direct contracting rose from \cifra{cdPeriodoUno} of contracts in 2012--2015 to
-\cifra{cdPeriodoCuatro} in 2024--2025. A monthly negative binomial model shows that direct contracting
+debt operations. Direct contracting rose from \cifraen{cdPeriodoUno} of contracts in 2012--2015 to
+\cifraen{cdPeriodoCuatro} in 2024--2025 (partial term). A monthly negative binomial model shows that direct contracting
 almost disappears inside the electoral guarantees windows (\cifra{ventanaCatorce} contracts in each of the
 three) and is brought forward: in the 14 days before each window, between \cifra{razonPrevioVeintidos} and
 \cifra{razonPrevioDieciocho} times more direct contracts were signed than on the same dates of neighbouring
 years. The contract-addition risk model, validated on 2025 contracts using only information available at
 signing, reached a ROC-AUC of \cifra{aucSencilla} and a precision of \cifra{precCincuentaLogistica} among
-the 50 highest-risk contracts, against a prevalence of \cifra{prevPrueba}; complex models did not
+the 50 highest-risk contracts, against a prevalence of \cifraen{prevPrueba}; complex models did not
 outperform a simple logistic regression. The procurement-method validator, a decision tree with readable
-rules in minimum wages, was correct for \cifra{accArbol} of 2022--2025 contracts, against
-\cifra{accMayoritaria} for the majority class.
+rules in minimum wages, was correct for \cifraen{accArbol} of 2022--2025 contracts, against
+\cifraen{accMayoritaria} for the majority class.
 
 \textbf{Keywords:} public procurement, SECOP, data science, explainable artificial intelligence (XAI),
 interpretability, political budget cycle, outlier detection, machine learning.

@@ -33,7 +33,7 @@ interadministrativos en los cuatro meses anteriores a cualquier elección (pará
 
 \paragraph{Interpretabilidad.} \citet{rudin2019} sostiene que, en decisiones de alto impacto, conviene usar
 modelos interpretables por construcción (lineales dispersos, árboles poco profundos) en lugar de explicar a
-posteriori modelos opacos, salvo que estos ganen claramente en desempeño. Los valores SHAP
+posteriori modelos opacos, salvo que estos ganen claramente en desempeño. Los valores SHAP (\emph{SHapley Additive exPlanations})
 \citep{lundberg2017} descomponen cada predicción en la contribución de cada variable, y su versión para
 árboles permite pasar de explicaciones locales a una comprensión global del modelo \citep{lundberg2020}.
 
@@ -74,7 +74,7 @@ señala el posible uso de un procedimiento menos competitivo que el que correspo
 de \citet{fazekas2020}. Un \emph{valor atípico} puede ser un error de registro \citep{felizzola2022} o un
 precio fuera de lo usual. En los tres casos el sistema produce \emph{alertas} para priorizar la revisión.
 
-\paragraph{Métodos estadísticos.} Para detectar atípicos se usan el rango intercuartílico \citep{tukey1977}
+\paragraph{Métodos estadísticos.} Para detectar atípicos se usan el rango intercuartílico (IQR, por sus siglas en inglés) \citep{tukey1977}
 y el z-score modificado \citep{iglewicz1993},
 \begin{equation}\label{eq:mz}
 M_i = \frac{0.6745\,(x_i - \tilde{x})}{\text{MAD}}, \qquad \text{MAD} = \operatorname{mediana}\left(\lvert x_i - \tilde{x}\rvert\right),
@@ -85,7 +85,7 @@ se usan modelos de conteo binomiales negativos, que admiten sobredispersión,
 $\operatorname{Var}(Y)=\mu+\alpha\mu^2$, con $\mu$ la media y $\alpha$ el parámetro de dispersión
 \citep{cameron2013}. Los modelos supervisados son la regresión logística, el gradient boosting
 \citep{friedman2001} y los árboles de decisión. Con clases desbalanceadas se reporta, además del área bajo
-la curva ROC, el área bajo la curva de precisión y sensibilidad (PR-AUC), que es más informativa cuando la
+la curva ROC (característica operativa del receptor; ROC-AUC), el área bajo la curva de precisión y sensibilidad (PR-AUC), que es más informativa cuando la
 clase positiva es rara \citep{saito2015}.
 
 \subsection{Hipótesis}\label{sec:hipotesis}
@@ -96,7 +96,7 @@ presenta una tendencia monótona a lo largo de 2012--2025. $H_0$: la correlació
 el índice es cero.
 \item[H2 (calendario político).] El número mensual de contratos directos cambia en el último semestre de cada
 gobierno municipal y en las ventanas de la Ley de Garantías. $H_0$: las razones de tasas de incidencia
-(IRR) de esas variables son iguales a 1.
+(IRR) de esas variables son iguales a 1. Los intervalos de confianza (IC) se reportan al 95\,\%.
 \item[H3 (modelos).] (a) El modelo de riesgo de adición supera a una regresión logística sencilla sobre el
 valor y la modalidad. (b) El validador de modalidad supera a la clase mayoritaria (asignar siempre
 contratación directa). $H_0$: no hay diferencia de desempeño en los datos de prueba.

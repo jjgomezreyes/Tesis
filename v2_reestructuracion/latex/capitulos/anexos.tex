@@ -33,6 +33,8 @@ Modelo de plazo & Retirado: el plazo pactado se conoce desde la firma. & 2.3 \\
 Figuras & Rehechas al tamaño final (texto $\geq$ 8~pt), en español, paleta apta para daltonismo, mismos colores por modalidad, pie con base, n y unidad. & 7 \\
 Tablas & Todas con fuente; las cifras del texto se generan desde los cuadernos. & 7, 8 \\
 Referencias & APA~7 completas; LACCEI con autores y DOI; leyes con fecha, Diario Oficial y enlace; Decreto 1082, Ley 1581, IPC, Python y pandas. & 8 (citas y referencias) \\
+Informe de validación técnica & No se elaboró como documento independiente: la revisión del código es la que se hizo a partir de la retroalimentación del director, y esta tabla documenta cada corrección y su motivo. Se retiró del Resumen la frase sobre la revisión técnica. & 5.2 \\
+Correcciones de forma & Se revisaron una por una las del anexo de la carta. Las que corresponden a frases que siguen en el documento se aplicaron (siglas, escala única de valores, ``profundidad máxima'', modalidades nombradas, ecuaciones citadas, ampliación del periodo, ``2024--2025 (parcial)'', porcentajes sin espacio en inglés, límites de atípicos por grupo en el anexo~\ref{anx:limites}); las demás corresponden a frases o análisis que se reescribieron o retiraron. & Anexo de la carta \\
 Repositorio & Carpeta \texttt{v2\_reestructuracion} con nueve cuadernos en orden, README que dice qué produce cada uno, tablero HTML generado por código y sin nombres de personas. & 5.1, 6 (tablero), 8 (cuadernos) \\
 \end{longtable}
 }
@@ -41,6 +43,15 @@ Repositorio & Carpeta \texttt{v2\_reestructuracion} con nueve cuadernos en orden
 
 {\small\tablainput{t00_correspondencia_modalidades}}
 \fuente{cuaderno \texttt{01\_limpieza}.}
+
+\section{Límites de atípicos por grupo comparable}\label{anx:limites}
+
+Límites del criterio intercuartílico en cada grupo de modalidad y tipo de contrato, en millones de pesos de
+2025. Un contrato es atípico superior si su valor supera el límite superior (severo si supera el límite
+severo) e inferior si está por debajo del límite inferior.
+
+{\small\tablainput{t12_limites_grupo}}
+\fuente{base unificada depurada, sin crédito público; cuaderno \texttt{05\_atipicos}.}
 
 \clearpage
 \section{Reglas del árbol validador de modalidad}\label{anx:reglas}

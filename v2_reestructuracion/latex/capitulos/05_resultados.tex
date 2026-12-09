@@ -71,15 +71,15 @@ los contratos de enero a marzo de 2020 y descargar de nuevo SECOP~II para comple
 
 \subsection{Contratación anual}
 
-Entre 2012 y 2025 se firmaron \cifra{registrosLimpios} contratos por \$\cifra{valorTotalConstante} billones
-de pesos de 2025 (\$\cifra{valorTotalCorriente} billones en pesos corrientes), sin contar las
-\cifra{creditoContratos} operaciones de crédito público, que suman \$\cifra{creditoValor} mil millones de
+Entre 2012 y 2025 se firmaron \cifra{registrosLimpios} contratos por \$\cifra{valorTotalConstanteMM} miles de
+millones de pesos de 2025 (\$\cifra{valorTotalCorrienteMM} miles de millones en pesos corrientes), sin contar las
+\cifra{creditoContratos} operaciones de crédito público, que suman \$\cifra{creditoValor} miles de millones de
 pesos de 2025 (\cifra{creditoPctTotal} del valor total; tabla~\ref{tab:anual}). La deflactación cambia la
 lectura de la tendencia: entre 2012 y 2024 los precios subieron \cifra{inflacionAcumulada}, y el valor
 contratado de 2024 es \cifra{ratioCorriente} veces el de 2012 en pesos corrientes, pero
 \cifra{ratioConstante} veces en pesos constantes. El año de mayor inversión es \cifra{anioMaxValor}
-(\$\cifra{valorMaxAnual} mil millones de 2025), al que se suman \$\cifra{creditoDosMilVeinticuatro} mil
-millones en operaciones de crédito (figura~\ref{fig:anual}).
+(\$\cifra{valorMaxAnual} miles de millones de pesos de 2025), al que se suman \$\cifra{creditoDosMilVeinticuatro}
+miles de millones en operaciones de crédito (figura~\ref{fig:anual}).
 
 \begin{table}[H]
 \centering\small
@@ -102,7 +102,8 @@ La contratación directa es la modalidad dominante y su participación crece en 
 \cifra{cdPeriodoUno} de los contratos en 2012--2015, \cifra{cdPeriodoDos} en 2016--2019, \cifra{cdPeriodoTres}
 en 2020--2023 y \cifra{cdPeriodoCuatro} en 2024--2025 (tabla~\ref{tab:modalidad}, figura~\ref{fig:modalidad}).
 La participación del último periodo prácticamente no cambia si se excluyen los meses sin cobertura. La
-licitación pública baja de 122 contratos en 2012--2015 y 137 en 2016--2019 a 73 en 2020--2023.
+licitación pública pasa de 122 contratos en 2012--2015 y 137 en 2016--2019 a 73 en 2020--2023 y 46 en
+2024--2025 (periodo parcial).
 
 \begin{table}[H]
 \centering\small
@@ -174,7 +175,7 @@ tecnología y cultura, los diez mayores proveedores reúnen más de dos tercios 
 La contratación directa tiene un ciclo anual muy marcado: en enero se firman en promedio
 \cifra{eneroPromedio} contratos directos, frente a entre \cifra{restoMin} y \cifra{restoMax} en el resto de los
 meses (figura~\ref{fig:calor}). Controlando ese ciclo, la tendencia y el cambio de plataforma, el modelo
-binomial negativo (tabla~\ref{tab:nb}) muestra tres resultados:
+binomial negativo de la ecuación~\eqref{eq:nb} (tabla~\ref{tab:nb}) muestra tres resultados:
 
 \begin{enumerate}
 \item \textbf{El último semestre de gobierno se asocia con menos contratación directa}, no con más:
@@ -242,7 +243,7 @@ pesos, lo que sugiere errores de digitación como los que describen \citet{feliz
 \caption{Atípicos de valor por modalidad}\label{tab:atipicos}
 \tablainput{t11_atipicos_modalidad}
 \fuente{base unificada depurada, sin crédito público (n~=~\cifra{contratosAtipicos}); cuaderno \texttt{05\_atipicos}.}
-\nota{calculados dentro de grupos de modalidad y tipo de contrato, sobre el logaritmo del valor en pesos de 2025. Alerta: el IQR y el z-score modificado coinciden. Los límites de cada grupo están en \nolinkurl{outputs/tablas/t12_limites_grupo.csv}.}
+\nota{calculados dentro de grupos de modalidad y tipo de contrato, sobre el logaritmo del valor en pesos de 2025. Alerta: el IQR y el z-score modificado coinciden. Los límites de cada grupo están en el anexo~\ref{anx:limites}.}
 \end{table}
 
 \begin{figure}[H]
@@ -336,7 +337,7 @@ corresponden a contratos que tuvieron adición (tabla~\ref{tab:confusion}).
 
 \subsection{Validador de modalidad}
 
-El árbol de decisión de profundidad 4 asigna la modalidad correcta al \cifra{accArbol} de los
+El árbol de decisión de profundidad máxima 4 asigna la modalidad correcta al \cifra{accArbol} de los
 \cifra{nValidadorPrueba} contratos de 2022--2025, frente al \cifra{accMayoritaria} de asignar siempre
 contratación directa, con una exactitud balanceada de \cifra{balArbol} (tabla~\ref{tab:validador}). La
 diferencia es significativa (McNemar $\chi^2=\cifra{mcnemarEstadistico}$, $p\cifra{mcnemarP}$).
