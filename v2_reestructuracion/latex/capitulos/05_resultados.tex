@@ -1,0 +1,448 @@
+\section{Resultados}\label{sec:resultados}
+
+Todos los resultados de esta sección usan la misma base unificada depurada (\cifra{registrosLimpios}
+contratos), salvo el modelo de riesgo de adición, que usa la base de ejecución.
+
+\subsection{Calidad de los datos (H1)}\label{sec:res-calidad}
+
+La tabla~\ref{tab:calidad} muestra que los problemas de calidad dependen de la plataforma. El código BPIN
+falta en el \cifra{bpinSecopUno} de los registros de SECOP~I y en el \cifra{bpinSecopDos} de SECOP~II. Las
+fechas incoherentes, que en el borrador parecían concentrarse en SECOP~II, eran casi todas un efecto de las
+fechas invertidas: con la lectura corregida pasan del \cifra{incoherentesSecopUno} en SECOP~I al
+\cifra{incoherentesSecopDos} en SECOP~II. En sentido contrario, SECOP~II tiene más registros sin fecha de fin
+(\cifra{fechaFinSecopDos}). El índice compuesto es del \cifra{indiceSecopUno} en SECOP~I y del
+\cifra{indiceSecopDos} en SECOP~II, y no muestra una tendencia a lo largo del periodo (Spearman
+$\rho=\cifra{rhoIndice}$, $p=\cifra{pIndice}$; figura~\ref{fig:calidad}). \textbf{H1: \cifra{veredictoHUno}.}
+Lo que cambia la calidad no es el paso del tiempo sino la plataforma: cada formulario deja vacíos campos
+distintos.
+
+\begin{table}[H]
+\centering\small
+\caption{Indicadores de calidad por fuente (\% de registros)}\label{tab:calidad}
+\tablainput{t04_calidad_fuente}
+\fuente{base unificada depurada (n~=~\cifra{registrosLimpios}); cuaderno \texttt{03\_descriptivo}.}
+\nota{el índice compuesto es el \% de registros con al menos uno de: sin fecha de fin, valor no positivo, fechas incoherentes o sin documento del proveedor. Fechas incoherentes: inicio anterior a la firma o fin anterior al inicio.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{f02_calidad_por_anio}
+\caption{Indicadores de calidad por año de firma}\label{fig:calidad}
+\fuente{base unificada depurada (n~=~\cifra{registrosLimpios}); \% de los registros de cada año.}
+\end{figure}
+
+\subsection{Trazabilidad: cruce de fuentes y cobertura}\label{sec:res-cruce}
+
+Con la llave número-año, el \cifra{pctCruce} de los contratos de la base de ejecución de 2016--2025 encuentra
+pareja en la base unificada, y el \cifra{pctCruceProveedor} coincide además en el proveedor
+(tabla~\ref{tab:cruce}). Cuando la llave coincide pero el proveedor no, la causa más frecuente es que una base
+registra el documento de un consorcio y la otra el de uno de sus integrantes. Los años con menor cruce, 2020
+y 2025, son justamente los que tienen meses sin cobertura en la base unificada.
+
+\begin{table}[H]
+\centering\small
+\caption{Cruce de la base de ejecución con la base unificada}\label{tab:cruce}
+\tablainput{t02_cruce_bases}
+\fuente{base de ejecución depurada y base unificada depurada; cuaderno \texttt{02\_cruce\_cobertura}.}
+\end{table}
+
+La comparación mes a mes (figura~\ref{fig:cobertura} y tabla~\ref{tab:sincobertura}) identifica
+\cifra{mesesSinCobertura} meses sin cobertura en la base unificada: enero a marzo de 2020, en la transición
+de SECOP~I a SECOP~II, cuando la base de ejecución registra \cifra{ejeFebMarDosMilVeinte} contratos en febrero
+y marzo, y agosto a diciembre de 2025: en todo 2025, la base unificada tiene \cifra{unificadaDosMilVeinticinco}
+contratos frente a \cifra{ejecucionDosMilVeinticinco} en la base de ejecución. La caída de la contratación
+que el borrador atribuía a 2020 es, en parte, falta de datos. En adelante esos meses se excluyen de las series
+y los años 2020 y 2025 se marcan como parciales. \pendiente{buscar en SECOP~I (conjunto \texttt{xvdy-vvsk})
+los contratos de enero a marzo de 2020 y descargar de nuevo SECOP~II para completar 2025.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{f01_cobertura_mensual}
+\caption{Contratos firmados por mes en las dos bases}\label{fig:cobertura}
+\fuente{base unificada (n~=~\cifra{registrosLimpios}) y base de ejecución (n~=~\cifra{ejeLimpios}), depuradas.}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Meses sin cobertura en la base unificada}\label{tab:sincobertura}
+\tablainput{t03_meses_sin_cobertura}
+\fuente{cuaderno \texttt{02\_cruce\_cobertura}.}
+\end{table}
+
+\subsection{Contratación anual}
+
+Entre 2012 y 2025 se firmaron \cifra{registrosLimpios} contratos por \$\cifra{valorTotalConstante} billones
+de pesos de 2025 (\$\cifra{valorTotalCorriente} billones en pesos corrientes), sin contar las
+\cifra{creditoContratos} operaciones de crédito público, que suman \$\cifra{creditoValor} mil millones de
+pesos de 2025 (\cifra{creditoPctTotal} del valor total; tabla~\ref{tab:anual}). La deflactación cambia la
+lectura de la tendencia: entre 2012 y 2024 los precios subieron \cifra{inflacionAcumulada}, y el valor
+contratado de 2024 es \cifra{ratioCorriente} veces el de 2012 en pesos corrientes, pero
+\cifra{ratioConstante} veces en pesos constantes. El año de mayor inversión es \cifra{anioMaxValor}
+(\$\cifra{valorMaxAnual} mil millones de 2025), al que se suman \$\cifra{creditoDosMilVeinticuatro} mil
+millones en operaciones de crédito (figura~\ref{fig:anual}).
+
+\begin{table}[H]
+\centering\small
+\caption{Contratación anual de inversión, sin operaciones de crédito público}\label{tab:anual}
+\tablainput{t05_anual}
+\fuente{base unificada depurada; IPC del DANE (diciembre). Cuaderno \texttt{03\_descriptivo}.}
+\nota{* año con meses sin cobertura (tabla~\ref{tab:sincobertura}). Valores en miles de millones de pesos, salvo la mediana (millones).}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{f03_anual}
+\caption{Contratos firmados y valor contratado por año}\label{fig:anual}
+\fuente{base unificada depurada (n~=~\cifra{registrosLimpios}); valores en miles de millones de pesos de 2025.}
+\end{figure}
+
+\subsection{Modalidad por periodo de gobierno}
+
+La contratación directa es la modalidad dominante y su participación crece en cada administración:
+\cifra{cdPeriodoUno} de los contratos en 2012--2015, \cifra{cdPeriodoDos} en 2016--2019, \cifra{cdPeriodoTres}
+en 2020--2023 y \cifra{cdPeriodoCuatro} en 2024--2025 (tabla~\ref{tab:modalidad}, figura~\ref{fig:modalidad}).
+La participación del último periodo prácticamente no cambia si se excluyen los meses sin cobertura. La
+licitación pública baja de 122 contratos en 2012--2015 y 137 en 2016--2019 a 73 en 2020--2023.
+
+\begin{table}[H]
+\centering\small
+\caption{Contratos por modalidad y periodo de gobierno}\label{tab:modalidad}
+\tablainput{t06_modalidad_periodo}
+\fuente{base unificada depurada (n~=~\cifra{registrosLimpios}); cuaderno \texttt{03\_descriptivo}.}
+\nota{la correspondencia entre las etiquetas originales y las cinco modalidades está en el anexo~\ref{anx:modalidades}.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{f04_modalidad_periodo}
+\caption{Distribución de los contratos por modalidad en cada periodo de gobierno}\label{fig:modalidad}
+\fuente{base unificada depurada (n~=~\cifra{registrosLimpios}); \% de los contratos del periodo.}
+\end{figure}
+
+\subsection{Sectores y proveedores}
+
+La categoría residual reúne el \cifra{pctContratosResidual} de los contratos y el \cifra{pctValorResidual}
+del valor: son, sobre todo, contratos de prestación de servicios de apoyo a la gestión cuyo objeto no
+menciona un sector (tabla~\ref{tab:sectores}). Entre los clasificados, la distribución por número de
+contratos y por valor es muy distinta (figura~\ref{fig:sectores}): transporte y movilidad concentra el
+\cifra{pctValorTransporte} del valor con el \cifra{pctContratosTransporte} de los contratos, y educación el
+\cifra{pctValorEducacion} con el \cifra{pctContratosEducacion}; salud, en cambio, reúne el
+\cifra{pctContratosSalud} de los contratos pero solo el \cifra{pctValorSalud} del valor.
+
+\begin{table}[H]
+\centering\small
+\caption{Contratación por sector, 2012--2025 (pesos de 2025)}\label{tab:sectores}
+\tablainput{t07_sectores}
+\fuente{base unificada depurada; cuaderno \texttt{03\_descriptivo}.}
+\nota{la categoría residual reúne lo que ninguna regla clasificó y no es un sector. El crédito público se reporta aparte y no suma en el total de inversión.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{f05_sectores}
+\caption{Participación de cada sector en los contratos y en el valor}\label{fig:sectores}
+\fuente{base unificada depurada, sin crédito público; pesos de 2025.}
+\end{figure}
+
+El z-score de la participación anual (figura~\ref{fig:zscore}) muestra en qué años cada sector ganó peso
+frente a su propio promedio: \cifra{celdasZAlto} combinaciones de sector y año tienen $z\geq 1$, repartidas en
+casi todos los años, a diferencia del borrador, donde el z-score sobre conteos marcaba sobre todo los años con
+más contratos en general.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{f06_zscore_participacion}
+\caption{Z-score de la participación anual de cada sector en los contratos}\label{fig:zscore}
+\fuente{base unificada depurada, sin crédito público ni categoría residual.}
+\end{figure}
+
+\paragraph{Concentración de proveedores.} En el total de la inversión la concentración es baja (HHI de
+\cifra{hhiTotal}; los diez mayores proveedores reúnen el \cifra{topDiezTotal} del valor), pero dentro de los
+sectores pequeños es mucho mayor (tabla~\ref{tab:hhi}): en agropecuario y desarrollo rural, deporte, ciencia y
+tecnología y cultura, los diez mayores proveedores reúnen más de dos tercios del valor.
+
+\begin{table}[H]
+\centering\small
+\caption{Concentración del valor contratado por proveedor, por sector}\label{tab:hhi}
+\tablainput{t08_concentracion}
+\fuente{base unificada depurada, contratos con documento del proveedor; cuaderno \texttt{03\_descriptivo}.}
+\nota{HHI: suma de los cuadrados de las participaciones (\%) de cada proveedor en el valor del sector, de 0 a 10\,000.}
+\end{table}
+
+\subsection{Calendario político (H2)}\label{sec:res-h2}
+
+La contratación directa tiene un ciclo anual muy marcado: en enero se firman en promedio
+\cifra{eneroPromedio} contratos directos, frente a entre \cifra{restoMin} y \cifra{restoMax} en el resto de los
+meses (figura~\ref{fig:calor}). Controlando ese ciclo, la tendencia y el cambio de plataforma, el modelo
+binomial negativo (tabla~\ref{tab:nb}) muestra tres resultados:
+
+\begin{enumerate}
+\item \textbf{El último semestre de gobierno se asocia con menos contratación directa}, no con más:
+IRR~=~\cifra{irrUltSem} (IC~95\,\%: \cifra{irrUltSemLi}--\cifra{irrUltSemLs}; $p=\cifra{pUltSem}$). Para el
+total de contratos, IRR~=~\cifra{irrUltSemTotal} ($p=\cifra{pUltSemTotal}$).
+\item \textbf{Dentro de las ventanas de la Ley de Garantías la contratación directa casi desaparece}
+(IRR~=~\cifra{irrGarantias} para un mes completo dentro de la ventana; $p\cifra{pGarantias}$). En cada uno de
+los tres episodios se firmaron solo \cifra{ventanaCatorce} contratos directos dentro de la ventana
+(tabla~\ref{tab:episodios}). Las demás modalidades, en cambio, aumentan en la ventana
+(IRR~=~\cifra{irrGarantiasOtras}; $p=\cifra{pGarantiasOtras}$).
+\item \textbf{La contratación directa se adelanta a la restricción.} En los 14 días previos a cada ventana se
+firmaron \cifra{previoCatorce}, \cifra{previoDieciocho} y \cifra{previoVeintidos} contratos directos en 2014,
+2018 y 2022: \cifra{razonPrevioCatorce}, \cifra{razonPrevioDieciocho} y \cifra{razonPrevioVeintidos} veces lo
+firmado en las mismas fechas de los años vecinos (figura~\ref{fig:dias}).
+\end{enumerate}
+
+La ventana local de convenios interadministrativos no se asocia con un cambio significativo de la
+contratación directa (IRR~=~\cifra{irrLocal}; $p=\cifra{pLocal}$). \textbf{H2: se rechaza $H_0$}, pero en la
+dirección contraria a la planteada en el anteproyecto: no hay picos al cierre de los gobiernos, sino
+contracciones, y el efecto electoral se manifiesta como anticipación.
+
+\begin{table}[H]
+\centering\small
+\caption{Modelo binomial negativo de los contratos mensuales (IRR e IC~95\,\%)}\label{tab:nb}
+\tablainput{t09_binomial_negativo}
+\fuente{base unificada depurada; \cifra{mesesModelo} meses con cobertura (2012--2025). Cuaderno \texttt{04\_calendario\_politico}.}
+\nota{incluye efectos fijos de mes. Errores de Newey--West con \cifra{rezagosHac} rezagos. Las variables de ventana son la fracción de días del mes dentro de cada ventana; la IRR corresponde a un mes completo dentro de ella. $\alpha$: parámetro de dispersión.}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Contratos directos por episodio, comparados con las mismas fechas de los años vecinos}\label{tab:episodios}
+\tablainput{t10_episodios}
+\fuente{base unificada depurada; cuaderno \texttt{04\_calendario\_politico}.}
+\nota{años vecinos: el anterior y el siguiente a cada elección presidencial. Razón: contratos del episodio sobre el promedio de los años vecinos.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{f07_dias_inicio_ventana}
+\caption{Contratos directos firmados por día alrededor del inicio de cada ventana de la Ley de Garantías}\label{fig:dias}
+\fuente{base unificada depurada; contratación directa.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{f08_calor_anio_mes}
+\caption{Contratos directos firmados por año y mes}\label{fig:calor}
+\fuente{base unificada depurada; s.\,d.: mes sin cobertura.}
+\end{figure}
+
+\subsection{Contratos con valor atípico}
+
+Dentro de grupos comparables y sobre el logaritmo del valor, el criterio intercuartílico marca
+\cifra{atipIqrSup} atípicos superiores (\cifra{atipIqrSev} severos) y \cifra{atipIqrInf} inferiores; el
+z-score modificado, \cifra{atipMzSup} y \cifra{atipMzInf}. Los dos coinciden en \cifra{alertas} contratos
+(\cifra{pctAlertas}): \cifra{alertasSup} por valor alto y \cifra{alertasInf} por valor bajo
+(tabla~\ref{tab:atipicos}, figura~\ref{fig:atipicos}). Con el método del borrador, un umbral global sobre el
+valor en pesos, se marcaría el \cifra{pctIqrGlobalPesos} de los contratos, que es la cola larga de la
+distribución y separa sobre todo modalidades. Varios atípicos inferiores tienen valores de unos pocos miles de
+pesos, lo que sugiere errores de digitación como los que describen \citet{felizzola2022}.
+
+\begin{table}[H]
+\centering\small
+\caption{Atípicos de valor por modalidad}\label{tab:atipicos}
+\tablainput{t11_atipicos_modalidad}
+\fuente{base unificada depurada, sin crédito público (n~=~\cifra{contratosAtipicos}); cuaderno \texttt{05\_atipicos}.}
+\nota{calculados dentro de grupos de modalidad y tipo de contrato, sobre el logaritmo del valor en pesos de 2025. Alerta: el IQR y el z-score modificado coinciden. Los límites de cada grupo están en \nolinkurl{outputs/tablas/t12_limites_grupo.csv}.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{f09_atipicos_modalidad}
+\caption{Distribución del valor por modalidad y contratos con alerta}\label{fig:atipicos}
+\fuente{base unificada depurada, sin crédito público; escala logarítmica, pesos de 2025.}
+\end{figure}
+
+\subsection{Modelo de riesgo de adición}\label{sec:res-adiciones}
+
+\paragraph{Datos.} La tasa de adición pasa de \cifra{tasaAntes} en 2016--2022 a \cifra{tasaDosMilVeinticuatro}
+en 2024 (figura~\ref{fig:tasa}): antes de 2023 el campo prácticamente no se diligenciaba, y en 2026 la tasa vuelve
+a \cifra{tasaDosMilVeintiseis} porque esos contratos aún no han tenido tiempo de adicionarse. La
+tabla~\ref{tab:fuga} confirma que el número de registros presupuestales y el origen concatenado se
+acumulan después de la adición: \cifra{fugaRpAdicion} de los \cifra{ejeConAdicion} contratos con adición tienen
+dos o más registros presupuestales, frente a \cifra{fugaRpSin} de los más de diez mil sin adición. El borrador
+usaba esas variables, lo que explica buena parte de su ROC-AUC de 0.934. El conjunto de modelado tiene
+\cifra{nEntrenamiento} contratos de entrenamiento (\cifra{posEntrenamiento} con adición) y \cifra{nPrueba} de
+prueba (\cifra{posPrueba} con adición; prevalencia de \cifra{prevPrueba}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{f10_tasa_adicion_anio}
+\caption{Porcentaje de contratos con adición por año de firma}\label{fig:tasa}
+\fuente{base de ejecución depurada (n~=~\cifra{ejeLimpios}).}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Variables que se acumulan después de la adición}\label{tab:fuga}
+\tablainput{t13_fuga}
+\fuente{base de ejecución depurada; cuaderno \texttt{06\_modelo\_adiciones}.}
+\end{table}
+
+\paragraph{Desempeño.} Los tres modelos superan claramente el azar en la prueba de 2025
+(tabla~\ref{tab:adiciones}). La regresión logística sencilla, con solo el valor y la modalidad, alcanza una
+ROC-AUC de \cifra{aucSencilla} (IC~95\,\%: \cifra{icAucSencilla}) y una PR-AUC de \cifra{apSencilla}, unas cinco
+veces la prevalencia. En los 50 contratos con mayor riesgo estimado, la logística completa acierta en
+\cifra{precCincuentaLogistica} de los casos, frente a \cifra{prevPrueba} al azar, y recupera el
+\cifra{recallCincuentaLogistica} de los contratos que tuvieron adición. Sin embargo, \textbf{los modelos con
+todas las variables no superan a la logística sencilla}: las diferencias pareadas de PR-AUC tienen intervalos
+que incluyen el cero (\cifra{icDifApLogistica} para la logística completa y \cifra{icDifApBoosting} para el
+gradient boosting; tabla~\ref{tab:diferencias}). \textbf{H3(a): no se rechaza $H_0$.}
+
+\begin{table}[H]
+\centering\small
+\caption{Desempeño del modelo de riesgo de adición (entrenamiento 2023--2024, prueba 2025)}\label{tab:adiciones}
+\tablainput{t14_adiciones_metricas}
+\fuente{base de ejecución depurada; cuaderno \texttt{06\_modelo\_adiciones}.}
+\nota{IC: intervalo bootstrap al 95\,\% (2\,000 remuestreos). Precisión@$k$: proporción de contratos con adición entre los $k$ de mayor riesgo estimado.}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Diferencia de desempeño frente a la logística sencilla (bootstrap pareado)}\label{tab:diferencias}
+\tablainput{t14b_diferencias}
+\fuente{cuaderno \texttt{06\_modelo\_adiciones}.}
+\end{table}
+
+La verificación con otro corte temporal (entrenar con 2023 y evaluar con 2024) da un desempeño menor
+(tabla~\ref{tab:verificacion}). En 2024 la tasa de adición fue tres veces la de 2023 y 2025, lo que indica que
+las prácticas de registro o de modificación de contratos cambiaron entre años y que el modelo debe
+reentrenarse cada vigencia.
+
+\begin{table}[H]
+\centering\small
+\caption{Verificación: entrenamiento 2023, prueba 2024}\label{tab:verificacion}
+\tablainput{t15_adiciones_verificacion}
+\fuente{base de ejecución depurada; cuaderno \texttt{06\_modelo\_adiciones}.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{f11_curvas_adiciones}
+\caption{Curvas ROC y de precisión--sensibilidad del modelo de adiciones (prueba 2025)}\label{fig:curvas}
+\fuente{base de ejecución depurada; contratos firmados en 2025 (n~=~\cifra{nPrueba}). Línea gris: azar.}
+\end{figure}
+
+Si un ente de control revisara el 5\,\% de los contratos con mayor riesgo (umbral fijado con los datos de
+entrenamiento), el modelo generaría \cifra{alertasPrueba} alertas en 2025, de las cuales \cifra{cmVP}
+corresponden a contratos que tuvieron adición (tabla~\ref{tab:confusion}).
+
+\begin{table}[H]
+\centering\small
+\caption{Matriz de confusión del modelo seleccionado, umbral del 5\,\% de mayor riesgo}\label{tab:confusion}
+\tablainput{t16_confusion_adiciones}
+\fuente{cuaderno \texttt{06\_modelo\_adiciones}, calculada con \texttt{confusion\_matrix}.}
+\end{table}
+
+\subsection{Validador de modalidad}
+
+El árbol de decisión de profundidad 4 asigna la modalidad correcta al \cifra{accArbol} de los
+\cifra{nValidadorPrueba} contratos de 2022--2025, frente al \cifra{accMayoritaria} de asignar siempre
+contratación directa, con una exactitud balanceada de \cifra{balArbol} (tabla~\ref{tab:validador}). La
+diferencia es significativa (McNemar $\chi^2=\cifra{mcnemarEstadistico}$, $p\cifra{mcnemarP}$).
+\textbf{H3(b): se rechaza $H_0$.} Un árbol más profundo gana poco y es más difícil de leer, y la logística
+multinomial no lo supera. El árbol identifica muy bien la licitación pública y la mínima cuantía
+(tabla~\ref{tab:validador-clases}, figura~\ref{fig:confval}); su punto débil es el concurso de méritos, que
+confunde con licitación y selección abreviada.
+
+Sus reglas (anexo~\ref{anx:reglas}) se leen directamente: si el objeto menciona ``prestación'', estima
+contratación directa; si no, separa por cuantía, con cortes en unos 86 y 847 salarios mínimos, cercanos a los
+umbrales legales de mínima y menor cuantía, y usa el tipo de contrato para distinguir la interventoría
+(concurso de méritos). De los \cifra{desacuerdosTotal} desacuerdos en la prueba, \cifra{desacuerdosDirecta}
+son contratos registrados como directos que el árbol asigna a otra modalidad.
+\pendiente{leer la muestra de 40 desacuerdos (\nolinkurl{outputs/tablas/muestra_desacuerdos_validador.csv}) y
+reportar cuántos son errores del modelo y cuántos alertas razonables; consultar el presupuesto anual de
+Montería en salarios mínimos para fijar los umbrales legales de cuantía de cada año.}
+
+\begin{table}[H]
+\centering\small
+\caption{Desempeño del validador de modalidad (entrenamiento 2012--2021, prueba 2022--2025)}\label{tab:validador}
+\tablainput{t17_validador_metricas}
+\fuente{base unificada depurada; cuaderno \texttt{07\_validador\_modalidad}.}
+\nota{exactitud balanceada: promedio de la sensibilidad de las cinco modalidades.}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Desempeño del árbol por modalidad (prueba 2022--2025)}\label{tab:validador-clases}
+\tablainput{t18_validador_clases}
+\fuente{base unificada depurada; cuaderno \texttt{07\_validador\_modalidad}.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{f12_confusion_validador}
+\caption{Matriz de confusión del validador de modalidad (prueba 2022--2025)}\label{fig:confval}
+\fuente{base unificada depurada (n~=~\cifra{nValidadorPrueba}); porcentajes por fila.}
+\end{figure}
+
+\subsection{Interpretabilidad}\label{sec:res-xai}
+
+\paragraph{Caja negra frente a modelo interpretable.} Como el gradient boosting no mejora a las logísticas
+(tabla~\ref{tab:diferencias}), no hay una ganancia de desempeño que justifique un modelo opaco
+\citep{rudin2019}. Se prefiere la regresión logística, cuyos coeficientes son la explicación exacta de cada
+predicción, y SHAP se usa sobre el gradient boosting solo para contrastar.
+
+\paragraph{Explicación global.} Los dos modelos coinciden en que el texto del objeto es la variable que más
+contribuye al riesgo, seguida del mes de firma y del origen de los recursos (figura~\ref{fig:importancia}); el
+gradient boosting da más peso al valor del contrato. La correlación entre el orden de importancia de los dos
+modelos es de \cifra{rhoModelos}. La tabla~\ref{tab:coeficientes} muestra los términos con mayor y menor
+asociación con la adición en la logística.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{f13_importancia_global}
+\caption{Contribución media de cada variable al riesgo de adición, por modelo}\label{fig:importancia}
+\fuente{contratos de prueba de 2025 (n~=~\cifra{nPrueba}); log-odds. Logística: contribución exacta; gradient boosting: SHAP.}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Coeficientes con mayor y menor asociación con la adición (logística completa)}\label{tab:coeficientes}
+\tablainput{t20_coeficientes}
+\fuente{cuaderno \texttt{08\_interpretabilidad}.}
+\nota{el valor entra estandarizado; las demás variables, como indicadores de presencia. Razón de odds $=e^{\text{coeficiente}}$.}
+\end{table}
+
+\paragraph{Explicaciones locales.} La figura~\ref{fig:locales} descompone el riesgo de los cuatro contratos de
+2025 con mayor riesgo estimado. Ninguno de los cuatro tuvo adición (\cifra{localesConAdicion} de 4), aunque
+entre los 50 de mayor riesgo \cifra{conAdicionTopCincuentaLog} sí la tuvieron. Este resultado ilustra el uso
+correcto del sistema: la alerta indica dónde mirar, y la descomposición dice por qué (en estos casos, el mes de
+firma y el tipo de contrato de suministro) para que el auditor juzgue si la razón es pertinente.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{f14_explicaciones_locales}
+\caption{Contribución de cada variable al riesgo en los cuatro contratos de 2025 con mayor riesgo estimado}\label{fig:locales}
+\fuente{contratos de prueba de 2025; logística completa, contribuciones exactas en log-odds. Rojo: aumenta el riesgo; azul: lo reduce.}
+\end{figure}
+
+\paragraph{Estabilidad.} Con diez remuestreos bootstrap, el orden de importancia de las variables se mantiene
+(Spearman mediano de \cifra{estabLogRho} en la logística y \cifra{estabBoostRho} en el gradient boosting;
+tabla~\ref{tab:estabilidad}). Las tres variables más importantes se repiten en \cifra{estabBoostTop} de 10
+remuestreos en el gradient boosting y en \cifra{estabLogTop} de 10 en la logística: el primer lugar (el objeto)
+es estable, pero el orden de las siguientes cambia con la muestra, lo que es esperable con
+\cifra{posEntrenamiento} casos positivos.
+
+\begin{table}[H]
+\centering\small
+\caption{Estabilidad del orden de importancia de las variables (10 remuestreos)}\label{tab:estabilidad}
+\tablainput{t21_estabilidad}
+\fuente{cuaderno \texttt{08\_interpretabilidad}.}
+\end{table}
+
+\subsection{Resumen de las hipótesis}
+
+\begin{table}[H]
+\centering\small
+\caption{Veredicto de las hipótesis}\label{tab:veredictos}
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+Hipótesis & Evidencia & Veredicto \\
+\midrule
+H1 & Spearman entre año e índice compuesto: $\rho=\cifra{rhoIndice}$, $p=\cifra{pIndice}$ & No se rechaza $H_0$ \\
+H2 & Último semestre: IRR~=~\cifra{irrUltSem}, $p=\cifra{pUltSem}$; Ley de Garantías: IRR~=~\cifra{irrGarantias}, $p\cifra{pGarantias}$ & Se rechaza $H_0$ (reducción) \\
+H3(a) & Diferencia de PR-AUC frente a la logística sencilla: \cifra{icDifApBoosting} (gradient boosting) & No se rechaza $H_0$ \\
+H3(b) & Exactitud \cifra{accArbol} frente a \cifra{accMayoritaria}; McNemar $p\cifra{mcnemarP}$ & Se rechaza $H_0$ \\
+\bottomrule
+\end{tabularx}
+\end{table}

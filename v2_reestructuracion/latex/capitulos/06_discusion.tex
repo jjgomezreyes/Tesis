@@ -1,0 +1,59 @@
+\section{Discusión y limitaciones}\label{sec:discusion}
+
+\paragraph{La preparación de los datos cambia las conclusiones.} Tres decisiones de preparación que parecían
+menores cambiaron resultados centrales del borrador. La lectura de fechas sin formato explícito invirtió el
+día y el mes de \cifra{fechasInvertidas} contratos, creó la mayoría de las ``fechas incoherentes'' de SECOP~II
+y movió la serie mensual. La deduplicación por identificador borró contratos distintos de SECOP~I. Y los
+valores guardados como texto se volvieron ceros. Ninguno de estos errores era visible en las figuras: por eso
+el pipeline reporta cuántos registros toca cada corrección (tabla~\ref{tab:correcciones}). Este es el
+argumento práctico de la trazabilidad: si cada cifra se puede reconstruir desde el dato crudo, los errores se
+pueden encontrar.
+
+\paragraph{Contratación directa.} El aumento sostenido de la contratación directa, del \cifra{cdPeriodoUno}
+al \cifra{cdPeriodoCuatro} de los contratos, es el hallazgo descriptivo más relevante. Se explica sobre todo
+por la prestación de servicios. La contratación directa no es necesariamente irregular, pues la ley la permite
+en causales taxativas, pero reduce la competencia y es uno de los indicadores de riesgo propuestos por
+\citet{fazekas2020}.
+
+\paragraph{Calendario político: tres mecanismos.} Los resultados permiten separar tres mecanismos distintos.
+\emph{(i) La restricción presidencial} está bien identificada: tiene fechas exactas, el efecto aparece en los
+tres episodios y es de gran magnitud. \emph{(ii) La anticipación} es la forma más clara del ciclo político en
+Montería: la contratación directa se adelanta a la restricción, concentrándose en los días previos a cada
+ventana. Este resultado es compatible con \citet{drazen2010}, que encuentran que el ciclo electoral en los
+municipios colombianos opera sobre la composición y el momento del gasto más que sobre su volumen, aunque ellos
+estudian el gasto y no el número de contratos, así que no es una réplica de su resultado. El aumento de las
+demás modalidades dentro de la ventana sugiere además una sustitución parcial entre modalidades.
+\emph{(iii) El fin de mandato} se asocia con menos contratación directa, pero este efecto se apoya en solo tres
+episodios y se superpone con la ventana local de convenios (julio a octubre), que por sí sola no muestra un
+efecto significativo. No se puede afirmar con estos datos qué parte de la reducción del último semestre se
+debe a la restricción local y qué parte a otras causas, como el cierre de la vigencia fiscal.
+
+\paragraph{Lo que se gana y lo que no con los modelos.} El modelo de riesgo de adición corregido es mucho más
+modesto que el del borrador, y esa es la cifra defendible: con información disponible al firmar, los contratos
+de mayor riesgo tienen entre siete y diez veces más probabilidad de ser adicionados que un contrato al azar. Ese
+orden de magnitud es útil para priorizar la supervisión, en la línea de \citet{gallego2021}. Que una logística
+con dos variables iguale al gradient boosting es coherente con \citet{rudin2019}: con pocos casos positivos y
+variables tabulares, la complejidad no agrega desempeño y sí resta transparencia. El validador de modalidad, en
+cambio, sí supera con claridad su referencia, y sus reglas recuperan umbrales de cuantía cercanos a los legales
+sin habérselos dado. Esto sugiere un uso concreto: los contratos que el árbol asigna a una modalidad distinta de
+la registrada son candidatos a revisión, aunque el árbol aprende la práctica de la Alcaldía, incluidas las
+decisiones que debería cuestionar; por eso debe complementarse con las reglas legales de cuantía de cada año.
+
+\subsection{Limitaciones}\label{sec:limitaciones}
+
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Impacto social.} El NBI y el IPM municipales solo se publican en años censales (2005 y 2018)
+\citep{dane_ipm}, por lo que una correlación anual con la inversión no sería estadísticamente defendible. Una
+alternativa son las coberturas sectoriales anuales (por ejemplo, la cobertura neta en educación del Ministerio
+de Educación Nacional o la afiliación en salud), que quedan como trabajo futuro.
+\item \textbf{Causalidad.} Los resultados son asociaciones y no permiten afirmar intencionalidad.
+\item \textbf{Cobertura.} La base unificada no tiene datos de enero a marzo de 2020 ni de agosto a diciembre
+de 2025, y la base de ejecución empieza en 2016, de modo que el modelo de adiciones no cubre la administración
+2012--2015.
+\item \textbf{Procedencia de la base de ejecución.} Mientras no se documente, el modelo de adiciones debe
+leerse como un ejercicio metodológico.
+\item \textbf{Clasificación sectorial.} Las reglas no se han validado con una muestra etiquetada a mano, y la
+categoría residual reúne más de la mitad de los contratos.
+\item \textbf{Pocos casos positivos.} El modelo de adiciones se entrena con \cifra{posEntrenamiento} contratos
+con adición, lo que explica intervalos amplios y explicaciones locales poco estables.
+\end{enumerate}

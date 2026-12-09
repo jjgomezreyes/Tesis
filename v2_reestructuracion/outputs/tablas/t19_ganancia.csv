@@ -1,0 +1,4 @@
+﻿Modelo,ROC-AUC,PR-AUC,Interpretable por construcción
+Logística sencilla (valor y modalidad),0.7737903225806452,0.11230545071461315,Sí
+Logística con todas las variables,0.7245192307692307,0.10795968184766161,Sí
+Gradient boosting con todas las variables,0.7356234491315137,0.10997022373452782,No (requiere SHAP)

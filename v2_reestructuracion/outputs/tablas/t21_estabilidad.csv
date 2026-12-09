@@ -1,0 +1,3 @@
+﻿Modelo,Spearman mediano,Spearman mínimo,Repeticiones con el mismo top 3 (de 10)
+Gradient boosting (SHAP),0.8666666666666666,0.7833333333333333,9
+Logística (coeficientes),0.8833333333333333,0.5,4

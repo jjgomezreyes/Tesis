@@ -1,0 +1,208 @@
+\section{Datos y metodología}\label{sec:metodologia}
+
+El estudio es cuantitativo y de tipo descriptivo-correlacional y predictivo. Se analizan todos los
+registros disponibles de la Alcaldía de Montería en las dos bases; como hay exclusiones documentadas y
+meses sin cobertura, no se trata de un censo, y los valores $p$ se interpretan como medidas de
+compatibilidad de los datos con las hipótesis nulas bajo los modelos planteados. El proceso sigue las fases
+de CRISP-DM \citep{wirth2000}. El procesamiento se implementó en Python~3.13 \citep{python} con pandas
+\citep{mckinney2010,pandas}, scikit-learn \citep{pedregosa2011}, statsmodels \citep{seabold2010} y shap
+\citep{lundberg2017}, en nueve cuadernos de Jupyter que se ejecutan en orden (tabla~\ref{tab:cuadernos}).
+
+\subsection{Fuentes de datos}\label{sec:fuentes}
+
+\paragraph{Base unificada (SECOP~I y SECOP~II, 2012--2025).} Es la base principal. Contiene
+\cifra{registrosCrudos} registros de la Alcaldía de Montería y 21 variables: \cifra{contratosSecopUno} de
+SECOP~I (2012--2019) y \cifra{contratosSecopDos} de SECOP~II (2020--2025), tras la depuración. Se obtuvo del
+portal de datos abiertos del Estado colombiano (datos.gov.co), conjuntos \texttt{xvdy-vvsk} (SECOP~I) y
+\texttt{jbjy-vk9h} (SECOP~II), filtrando por la entidad. \pendiente{fecha de descarga de cada conjunto y
+fecha desde la que SECOP~II es obligatorio para la entidad, con su fuente.}
+
+\paragraph{Base de ejecución (2016--2026).} Es complementaria. Contiene \cifra{ejeCrudos} filas y 28
+variables, entre ellas el valor inicial, las adiciones, las liberaciones, el rubro, el origen de los
+recursos, la causal de la contratación directa y los certificados (CDP) y registros presupuestales (RP)
+asociados. Solo se usa para el modelo de riesgo de adición y para medir la cobertura de la base unificada.
+\pendiente{procedencia de la base (de dónde, cómo y cuándo se obtuvo, qué cubre cada vigencia) y, si es
+interna de la Alcaldía, confirmación de la autorización para publicarla. Si no se puede documentar, el
+modelo de adiciones (sección~\ref{sec:res-adiciones}) se retira y la base se elimina del repositorio y de su
+historial.}
+
+\paragraph{Datos personales.} Las bases traen nombres y documentos de personas naturales (contratistas y
+supervisores). El análisis no los requiere: el documento del proveedor se reemplaza por un identificador
+anonimizado, que solo se usa para medir concentración y cruzar las bases, y ninguna salida del trabajo
+(tablas, figuras, tablero) contiene nombres ni documentos. El tratamiento se ajusta a la Ley~1581 de 2012
+\citep{ley1581}.
+
+\begin{table}[H]
+\centering\small
+\caption{Variables del estudio}\label{tab:variables}
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+Variable & Base & Definición y uso \\
+\midrule
+Fecha de firma & Ambas & Fecha de suscripción, leída con formato explícito (sección~\ref{sec:preparacion}). Define el año, el mes y el periodo de gobierno. \\
+Valor & Ambas & Valor inicial pactado, en pesos constantes de diciembre de 2025 (IPC del DANE) y en salarios mínimos (\SMMLV) del año de firma. \\
+Modalidad & Ambas & Procedimiento de selección: siete categorías estandarizadas, agrupadas en cinco comparables entre bases (anexo~\ref{anx:modalidades}). \\
+Tipo de contrato & Ambas & Prestación de servicios, obra, suministro, interventoría, compraventa, consultoría, arrendamiento, otros. \\
+Sector & Derivada & Asignado por reglas sobre el texto del objeto (sección~\ref{sec:preparacion}); incluye una categoría residual. \\
+Objeto & Ambas & Texto libre, normalizado (minúsculas, sin tildes); en los modelos, TF-IDF \citep{salton1988}. \\
+Proveedor & Ambas & Identificador anonimizado del documento. \\
+Adición (sí/no) & Ejecución & 1 si el valor adicionado es mayor que cero. Variable objetivo del modelo de adiciones. \\
+Origen de los recursos & Ejecución & Del \emph{primer} registro presupuestal (recursos propios, SGP, mixtos, otros). \\
+Causal & Ejecución & Causal de la contratación (prestación de servicios, mínima cuantía, urgencia manifiesta, etc.). \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Variables de la base de ejecución que no se usan y por qué}} \\
+\midrule
+Rubro & Ejecución & Se concatena un nombre por cada registro presupuestal y no permite recuperar el del primero: tras una adición cambia (sección~\ref{sec:met-modelos}). \\
+Número de CDP y RP & Ejecución & Crecen con cada adición: son consecuencia de la variable objetivo. \\
+Liberaciones y valor vigente & Ejecución & Se conocen después de la ejecución. \\
+Plazo pactado & Ejecución & Se conoce al firmar, pero la fecha de terminación puede actualizarse con prórrogas; se excluye por precaución. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Preparación de los datos}\label{sec:preparacion}
+
+El cuaderno \texttt{01\_limpieza} aplica las correcciones de la tabla~\ref{tab:correcciones}. La regla
+general es que un dato que no se puede leer es un faltante y no un cero, y se reporta cuántos hay.
+
+\begin{enumerate}
+\item \textbf{Fechas de firma de SECOP~II.} \cifra{fechasTexto} fechas venían como texto en formato
+mes/día/año, y \cifra{fechasInvertidas} habían sido convertidas a fecha por la hoja de cálculo, todas con el
+día menor o igual a 12. La fecha de inicio, que no es ambigua (año/mes/día), muestra que estas últimas
+estaban invertidas: leídas tal cual, el \cifra{pctInicioAntesSinCorregir} de esos contratos empezaba antes de
+firmarse; con el día y el mes intercambiados, el \cifra{pctInicioTreintaCorregidas} empieza en los 30 días
+siguientes a la firma, igual que las guardadas como texto. \cifra{fechasCambianMes} contratos cambian de mes
+con la corrección.
+\item \textbf{Deduplicación.} En SECOP~I el identificador del contrato se repite entre procesos distintos (en
+2012, el identificador 12012 aparece en once registros con procesos, valores y proveedores diferentes). Por
+eso un duplicado se define como dos registros con la misma fuente, identificador, número de proceso,
+proveedor y valor. No hay duplicados exactos en todas las columnas; con esta llave se eliminan
+\cifra{duplicadosEliminados} registros.
+\item \textbf{Montos.} En la base de ejecución, \cifra{ejeValoresTexto} valores iniciales y adiciones de 2016 y
+2017 estaban guardados como texto con signo de pesos; se convierten quitando el signo y las comas. Otras
+\cifra{ejeFilasSinContrato} filas no tienen entidad, código, objeto ni fechas, solo datos presupuestales
+(rubro, apropiación, CDP y RP): no son contratos y se excluyen. En la base unificada, \cifra{valorNoPositivo}
+contratos con valor cero o negativo se tratan como faltantes.
+\item \textbf{Pesos constantes y salarios mínimos.} Los valores se expresan en pesos de diciembre de 2025 con
+el índice de precios al consumidor (IPC) de diciembre de cada año \citep{dane_ipc}, y en salarios mínimos del
+año de firma, la unidad en que están los umbrales legales de cuantía.
+\item \textbf{Sectores.} Nueve reglas con expresiones regulares sobre el objeto normalizado, todas con límites de
+palabra (\verb|\btic\b| no captura ``justicia'' ni ``logística''), evaluadas en este orden: hacienda y crédito
+público; agua potable y saneamiento; salud; educación; deporte y recreación; cultura; transporte y movilidad;
+ciencia, tecnología e información; agropecuario y desarrollo rural. El primer sector que coincide se queda con
+el contrato. Lo que ninguna regla clasifica queda en una categoría \emph{residual}, que no es un sector.
+\pendiente{validar las reglas con la muestra de 285 contratos de
+\nolinkurl{outputs/tablas/muestra_validacion_sectores.csv} y reportar la precisión por sector.}
+\item \textbf{Crédito público.} Los empréstitos y pignoraciones financian gasto que después se contrata por
+otras vías; se reportan aparte y se excluyen de los totales de inversión.
+\end{enumerate}
+
+\begin{table}[H]
+\centering\small
+\caption{Correcciones aplicadas y registros afectados}\label{tab:correcciones}
+\tablainput{t01_correcciones}
+\fuente{elaboración propia con la base unificada (SECOP~I y SECOP~II) y la base de ejecución; cuaderno \texttt{01\_limpieza}.}
+\end{table}
+
+\paragraph{Cruce de las bases y cobertura.} El cuaderno \texttt{02\_cruce\_cobertura} cruza la base de
+ejecución con la unificada mediante la llave \emph{número-año} del contrato (en SECOP~I, el identificador
+\texttt{2352019} corresponde al contrato 235 de 2019; en SECOP~II y en la base de ejecución, el número de
+proceso termina en número-año) y verifica el proveedor. Además compara mes a mes el número de contratos de
+las dos bases. Un mes se considera sin cobertura en la base unificada si no tiene contratos, o si tiene menos
+del 30\,\% de los que registra la base de ejecución (cuando esta tiene al menos 20). Esos meses se excluyen
+de las series.
+
+\subsection{Análisis}
+
+\paragraph{Calidad de los datos (H1).}\label{sec:met-h1} Por año y por fuente se calcula el porcentaje de
+registros sin código del Banco de Programas y Proyectos de Inversión (BPIN), sin fecha de fin, con valor no
+positivo, con fechas incoherentes (inicio anterior a la firma, o fin anterior al inicio) y sin documento del
+proveedor. El \emph{índice compuesto} es el porcentaje de registros con al menos uno de estos problemas:
+sin fecha de fin, valor no positivo, fechas incoherentes o sin documento del proveedor. Todos sus componentes
+van en el mismo sentido. Se excluye el BPIN, porque SECOP~I no tenía ese campo (es un cambio de formulario),
+y el identificador repetido, que la sección~\ref{sec:preparacion} mostró que es un efecto de cómo se
+construye el identificador. H1 se contrasta con la correlación de Spearman entre el año y el índice; la
+diferencia entre fuentes, con pruebas $\chi^2$.
+
+\paragraph{Descriptivo.} Contratación anual en pesos constantes, modalidad por periodo de gobierno,
+participación de cada sector en los contratos y en el valor, y concentración de proveedores con el índice de
+Herfindahl--Hirschman (HHI): la suma de los cuadrados de las participaciones de cada proveedor en el valor,
+de 0 a 10\,000. Para cada sector $s$ y año $t$, con $p_{s,t}$ su participación en los contratos del año, se
+calcula $z_{s,t}=(p_{s,t}-\bar p_s)/\sigma_s$, donde $\bar p_s$ y $\sigma_s$ son la media y la desviación
+estándar de $p_{s,t}$ en el periodo: así el z-score indica si el sector ganó peso en el año y no si el año
+tuvo más contratos.
+
+\paragraph{Calendario político (H2).} Sobre la serie mensual de contratos se estima
+\begin{multline}\label{eq:nb}
+\log E[Y_t] = \beta_0 + \beta_1 t + \beta_2\,\text{ÚltSem}_t + \beta_3\,\text{Garantías}_t + \beta_4\,\text{Previo}_t \\
++ \beta_5\,\text{Local}_t + \beta_6\,\text{SECOPII}_t + \textstyle\sum_{m=2}^{12}\gamma_m D_{m,t},
+\end{multline}
+donde $Y_t$ es el número de contratos firmados en el mes $t$; $t$, la tendencia en años; ÚltSem$_t$, la
+fracción de días del mes en el último semestre de un gobierno municipal (julio a diciembre de 2015, 2019 y
+2023); Garantías$_t$, la fracción de días en la ventana de la Ley de Garantías (25 de enero a 15 de junio de
+2014, 27 de enero a 17 de junio de 2018 y 29 de enero a 19 de junio de 2022); Previo$_t$, la fracción de
+días en los 14 días anteriores a cada ventana; Local$_t$, la fracción de días en los cuatro meses previos a
+las elecciones locales de octubre de 2015, 2019 y 2023; SECOPII$_t$, 1 desde 2020; y $D_{m,t}$, efectos fijos
+de mes. Se reportan las razones de tasas de incidencia, $\text{IRR}=e^{\beta}$, con errores de Newey--West
+\citep{newey1987} con \cifra{rezagosHac} rezagos. Como cada efecto descansa en solo tres episodios, se
+compara además cada ventana con las mismas fechas de los años vecinos.
+
+\paragraph{Atípicos.}\label{sec:met-atipicos} Sobre el logaritmo del valor en pesos constantes y dentro de
+grupos comparables de modalidad y tipo de contrato (al menos 30 contratos por grupo; los tipos menos
+frecuentes se unen dentro de cada modalidad), se aplican el criterio intercuartílico (atípico superior si
+supera $Q_3+1.5\,\text{IQR}$, severo si supera $Q_3+3\,\text{IQR}$, inferior si es menor que
+$Q_1-1.5\,\text{IQR}$) y el z-score modificado de la ecuación~\eqref{eq:mz}. Un contrato es una
+\emph{alerta} cuando los dos criterios coinciden.
+
+\paragraph{Modelos predictivos.}\label{sec:met-modelos}
+\begin{itemize}
+\item \textbf{Riesgo de adición} (cuaderno \texttt{06}). La predicción se hace \emph{al momento de la firma},
+así que solo entran variables conocidas entonces: valor en salarios mínimos, modalidad, tipo, causal, sector,
+tipo de contratista, origen de los recursos del primer registro presupuestal, mes de firma y objeto (TF-IDF
+de 150 términos). Solo se usan contratos firmados en 2023--2025, porque antes el campo de adiciones casi no
+se diligenciaba y los de 2026 aún no han tenido tiempo de adicionarse. Se entrena con 2023--2024 y se evalúa
+con 2025; como verificación, se entrena con 2023 y se evalúa con 2024. Se comparan una regresión logística
+sencilla (valor y modalidad), una logística con todas las variables y un gradient boosting
+(\texttt{HistGradientBoostingClassifier}), con pesos de clase balanceados. Se reportan ROC-AUC y PR-AUC con
+intervalos bootstrap de 2\,000 remuestreos y la precisión en los $k$ contratos de mayor riesgo.
+\item \textbf{Validador de modalidad} (cuaderno \texttt{07}). Sobre la base unificada, un árbol de decisión
+de profundidad 4 estima la modalidad esperada (cinco grupos) a partir del valor en salarios mínimos, el tipo,
+el sector y la presencia de 80 términos en el objeto. Se entrena con 2012--2021 y se evalúa con 2022--2025.
+Se compara con la clase mayoritaria (prueba de McNemar), con un árbol de profundidad 6 y con una regresión
+logística multinomial.
+\item \textbf{Modelo de plazo.} Se retira: la variable disponible es el plazo pactado, que se conoce desde la
+firma, de modo que predecirlo no anticipa ningún riesgo, y las bases no registran prórrogas.
+\end{itemize}
+
+\paragraph{Interpretabilidad.} En la logística, la contribución de cada variable a una predicción es exacta:
+coeficiente por la diferencia entre el valor del contrato y la media de entrenamiento. En el gradient
+boosting se usan valores SHAP en la escala logit \citep{lundberg2020}, con semilla fija. En ambos casos las
+contribuciones de los términos del texto y de las categorías de una variable se suman en su variable
+original. La estabilidad se evalúa reentrenando cada modelo en diez remuestreos bootstrap y comparando el
+orden de importancia con la correlación de Spearman.
+
+\subsection{Reproducibilidad}
+
+Cada tabla y figura del documento sale de un cuaderno, y las cifras citadas en el texto se escriben
+automáticamente desde los cuadernos (archivo \texttt{cifras.tex}). El tablero se genera con el cuaderno
+\texttt{09\_tablero}.
+
+\begin{table}[H]
+\centering\small
+\caption{Cuadernos del repositorio y resultados que producen}\label{tab:cuadernos}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+Cuaderno & Produce \\
+\midrule
+\texttt{01\_limpieza} & Bases limpias; tabla~\ref{tab:correcciones} \\
+\texttt{02\_cruce\_cobertura} & Tablas~\ref{tab:cruce} y~\ref{tab:sincobertura}; figura~\ref{fig:cobertura} \\
+\texttt{03\_descriptivo} & Tablas~\ref{tab:calidad}, \ref{tab:anual}, \ref{tab:modalidad}, \ref{tab:sectores} y~\ref{tab:hhi}; figuras~\ref{fig:calidad} a~\ref{fig:zscore} \\
+\texttt{04\_calendario\_politico} & Tablas~\ref{tab:nb} y~\ref{tab:episodios}; figuras~\ref{fig:dias} y~\ref{fig:calor} \\
+\texttt{05\_atipicos} & Tabla~\ref{tab:atipicos}; figura~\ref{fig:atipicos} \\
+\texttt{06\_modelo\_adiciones} & Tablas~\ref{tab:fuga} a~\ref{tab:confusion}; figuras~\ref{fig:tasa} y~\ref{fig:curvas} \\
+\texttt{07\_validador\_modalidad} & Tablas~\ref{tab:validador} y~\ref{tab:validador-clases}; figura~\ref{fig:confval}; anexo~\ref{anx:reglas} \\
+\texttt{08\_interpretabilidad} & Tablas~\ref{tab:coeficientes} y~\ref{tab:estabilidad}; figuras~\ref{fig:importancia} y~\ref{fig:locales} \\
+\texttt{09\_tablero} & \texttt{tablero/tablero.html} \\
+\bottomrule
+\end{tabularx}
+\end{table}

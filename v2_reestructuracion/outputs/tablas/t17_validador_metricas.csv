@@ -1,0 +1,5 @@
+﻿Modelo,Exactitud,Exactitud balanceada
+Clase mayoritaria (siempre directa),0.8424075924075924,0.2
+Árbol de decisión (profundidad 4),0.9418081918081919,0.8397412339498928
+Árbol de decisión (profundidad 6),0.9587912087912088,0.8510486673004964
+Regresión logística multinomial,0.936063936063936,0.7989221530555464

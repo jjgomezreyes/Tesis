@@ -1,0 +1,33 @@
+\section{Conclusiones}\label{sec:conclusiones}
+
+Volviendo a la pregunta de investigación:
+
+\begin{enumerate}
+\item \textbf{Medir la calidad y la cobertura (trazabilidad).} El sistema integra SECOP~I, SECOP~II y la base
+de ejecución con una llave común que encuentra pareja para el \cifra{pctCruce} de los contratos, documenta y
+cuantifica cada corrección (\cifra{fechasInvertidas} fechas invertidas, \cifra{duplicadosEliminados}
+duplicados reales, \cifra{ejeValoresTexto} montos en texto) e identifica \cifra{mesesSinCobertura} meses sin
+cobertura. La calidad de los registros depende de la plataforma y no se degrada con el tiempo (H1).
+\item \textbf{Describir el gasto y su relación con el calendario político.} En pesos de 2025, la Alcaldía
+contrató \$\cifra{valorTotalConstante} billones entre 2012 y 2025, sin contar el crédito público. La
+contratación directa crece en cada administración, del \cifra{cdPeriodoUno} al \cifra{cdPeriodoCuatro} de los
+contratos. El calendario político se manifiesta como restricción y anticipación: la contratación directa casi
+desaparece en las ventanas de la Ley de Garantías y se concentra en los días previos (H2).
+\item \textbf{Anticipar con modelos interpretables.} El validador de modalidad supera con claridad a la clase
+mayoritaria (\cifra{accArbol} frente a \cifra{accMayoritaria}) con reglas que un auditor puede leer. El modelo de
+riesgo de adición prioriza contratos con siete a diez veces la tasa de adición del promedio, pero los modelos
+complejos no superan a una logística sencilla (H3). Con estos datos, la interpretabilidad no tiene costo en
+desempeño.
+\end{enumerate}
+
+El sistema no reemplaza el juicio de un auditor: produce alertas con su explicación, para que la revisión
+empiece por los contratos donde es más probable encontrar algo.
+
+\paragraph{Trabajo pendiente antes de la versión final.}
+\begin{enumerate}[label=(\alph*)]
+\item Documentar la procedencia de la base de ejecución y la autorización para publicarla.
+\item Registrar las fechas de descarga de las fuentes y completar los meses sin cobertura.
+\item Validar la clasificación sectorial con la muestra etiquetada a mano.
+\item Leer la muestra de desacuerdos del validador y fijar los umbrales legales de cuantía por año.
+\item Completar las referencias de los trabajos de grado revisados.
+\end{enumerate}
