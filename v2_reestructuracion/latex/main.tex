@@ -1,0 +1,163 @@
+% ==============================================================================
+% Trabajo de grado — Maestría en Ciencia de Datos, Universidad Santo Tomás
+% Sistema Predictivo e Interpretable (XAI) SECOP
+%
+% Compilar desde esta carpeta:  latexmk -pdf main.tex
+% Las tablas (../outputs/tablas/*.tex), las figuras (../outputs/figuras/*.pdf) y
+% las cifras del texto (cifras.tex) se generan con los cuadernos 01 a 09.
+% No se editan a mano: si cambia un dato, se vuelven a correr los cuadernos.
+% ==============================================================================
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\IfFileExists{spanish.ldf}{%
+  \usepackage[spanish,es-nodecimaldot,es-tabla]{babel}%
+}{%
+  \usepackage[english]{babel}%
+  \addto\captionsenglish{%
+    \renewcommand{\figurename}{Figura}\renewcommand{\tablename}{Tabla}%
+    \renewcommand{\contentsname}{Contenido}\renewcommand{\refname}{Referencias}%
+    \renewcommand{\abstractname}{Resumen}\renewcommand{\appendixname}{Anexo}}%
+}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{../outputs/figuras/}}
+\usepackage{booktabs,tabularx,threeparttable,longtable}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[authoryear,round,semicolon]{natbib}
+\setcitestyle{aysep={,},yysep={,}}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fvextra}
+\usepackage{adjustbox}
+
+\input{cifras.tex}
+
+% ------------------------------------------------------------------------------
+% Convenciones
+% ------------------------------------------------------------------------------
+\newcommand{\pendiente}[1]{\textcolor{red!70!black}{\textbf{[Pendiente:} #1\textbf{]}}}
+\newcommand{\fuente}[1]{\par\vspace{2pt}{\footnotesize\raggedright\emph{Fuente:} #1\par}}
+\newcommand{\nota}[1]{\par\vspace{1pt}{\footnotesize\raggedright\emph{Nota:} #1\par}}
+\newcommand{\tablainput}[1]{\adjustbox{max width=\linewidth}{\input{../outputs/tablas/#1.tex}}}
+\newcommand{\SMMLV}{SMMLV}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\onehalfspacing
+\setlist{itemsep=2pt,topsep=3pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Sistema Predictivo e Interpretable (XAI) SECOP}
+\fancyhead[R]{\small Trabajo de grado}
+\fancyfoot[L]{\small Maestría en Ciencia de Datos · Universidad Santo Tomás}
+\fancyfoot[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\hypersetup{pdftitle={Sistema Predictivo e Interpretable (XAI) SECOP},
+            pdfauthor={Gómez Reyes, Chiquiza Malagón y Lerma Maceto}}
+
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% Portada
+% ------------------------------------------------------------------------------
+\begin{titlepage}
+\centering
+{\large Universidad Santo Tomás\par}
+{\large Facultad de Estadística\par}
+{\large Maestría en Ciencia de Datos\par}
+\vspace{2.2cm}
+{\LARGE\bfseries Sistema Predictivo e Interpretable (XAI) SECOP\par}
+\vspace{0.6cm}
+{\large Contratación pública de la Alcaldía de Montería, 2012--2025\par}
+\vspace{2.2cm}
+{\large Trabajo de grado\par}
+\vspace{1.5cm}
+\begin{tabular}{c}
+Julián Javier Gómez Reyes \\ \small juliangomezr@usantotomas.edu.co \\[6pt]
+Bryan Camilo Chiquiza Malagón \\ \small bryan.malagonchi@usantotomas.edu.co \\[6pt]
+Brian Steven Lerma Maceto \\ \small brian.macetoler@usantotomas.edu.co
+\end{tabular}
+
+\vspace{1.2cm}
+Director: Javier Mauricio Sierra\\ \small javiersierra@usta.edu.co
+
+\vfill
+{\large Bogotá D.\,C., diciembre de 2026\par}
+\end{titlepage}
+
+% ------------------------------------------------------------------------------
+% Resumen y abstract
+% ------------------------------------------------------------------------------
+\section*{Resumen}
+Se desarrolló un sistema predictivo e interpretable para la contratación pública de la Alcaldía de
+Montería (Córdoba, Colombia) entre 2012 y 2025, a partir de los registros del Sistema Electrónico para la
+Contratación Pública (SECOP I y SECOP II) y de una base de ejecución contractual. Tras corregir
+\cifra{fechasInvertidas} fechas de firma con el día y el mes invertidos, eliminar \cifra{duplicadosEliminados}
+duplicados reales y expresar los valores en pesos constantes de 2025, la base quedó con
+\cifra{registrosLimpios} contratos por \$\cifra{valorTotalConstante} billones de pesos colombianos de 2025, sin contar las
+operaciones de crédito público. La contratación directa pasó del \cifra{cdPeriodoUno} de los contratos en 2012--2015 al
+\cifra{cdPeriodoCuatro} en 2024--2025 (periodo parcial). Un modelo binomial negativo mensual muestra que la contratación
+directa casi desaparece dentro de las ventanas de la Ley de Garantías (\cifra{ventanaCatorce} contratos en
+cada una de las tres) y se adelanta a ellas: en los 14 días previos se firmaron entre
+\cifra{razonPrevioVeintidos} y \cifra{razonPrevioDieciocho} veces más contratos directos que en las mismas
+fechas de los años vecinos. El modelo de riesgo de adición, validado con contratos de 2025 y solo con
+información disponible al firmar, alcanzó un área bajo la curva ROC (ROC-AUC) de \cifra{aucSencilla} y una precisión de
+\cifra{precCincuentaLogistica} en los 50 contratos de mayor riesgo, frente a una prevalencia de
+\cifra{prevPrueba}; los modelos complejos no superaron a una regresión logística sencilla. El validador de
+modalidad, un árbol de decisión con reglas legibles en salarios mínimos, acertó en el \cifra{accArbol} de
+los contratos de 2022--2025, frente al \cifra{accMayoritaria} de la clase mayoritaria.
+
+\textbf{Palabras clave:} contratación pública, SECOP, ciencia de datos, inteligencia artificial explicable
+(XAI), interpretabilidad, ciclo político-presupuestal, detección de atípicos, aprendizaje automático.
+
+\section*{Abstract}
+A predictive and interpretable system was developed for the public procurement of the Municipality of
+Montería (Colombia) between 2012 and 2025, using SECOP I and SECOP II records and a contract-execution
+dataset. After correcting \cifra{fechasInvertidas} signing dates with day and month swapped, removing
+\cifra{duplicadosEliminados} true duplicates and expressing values in constant 2025 pesos, the dataset
+holds \cifra{registrosLimpios} contracts worth COP~\cifra{valorTotalConstante} trillion, excluding public
+debt operations. Direct contracting rose from \cifraen{cdPeriodoUno} of contracts in 2012--2015 to
+\cifraen{cdPeriodoCuatro} in 2024--2025 (partial term). A monthly negative binomial model shows that direct contracting
+almost disappears inside the electoral guarantees windows (\cifra{ventanaCatorce} contracts in each of the
+three) and is brought forward: in the 14 days before each window, between \cifra{razonPrevioVeintidos} and
+\cifra{razonPrevioDieciocho} times more direct contracts were signed than on the same dates of neighbouring
+years. The contract-addition risk model, validated on 2025 contracts using only information available at
+signing, reached a ROC-AUC of \cifra{aucSencilla} and a precision of \cifra{precCincuentaLogistica} among
+the 50 highest-risk contracts, against a prevalence of \cifraen{prevPrueba}; complex models did not
+outperform a simple logistic regression. The procurement-method validator, a decision tree with readable
+rules in minimum wages, was correct for \cifraen{accArbol} of 2022--2025 contracts, against
+\cifraen{accMayoritaria} for the majority class.
+
+\textbf{Keywords:} public procurement, SECOP, data science, explainable artificial intelligence (XAI),
+interpretability, political budget cycle, outlier detection, machine learning.
+
+\newpage
+\tableofcontents
+\newpage
+
+\input{capitulos/01_introduccion}
+\input{capitulos/02_marco}
+\input{capitulos/03_objetivos}
+\input{capitulos/04_metodologia}
+\input{capitulos/05_resultados}
+\input{capitulos/06_discusion}
+\input{capitulos/07_conclusiones}
+\input{capitulos/referencias}
+
+\appendix
+\input{capitulos/anexos}
+
+\end{document}

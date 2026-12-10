@@ -1,0 +1,21 @@
+# Bases intermedias: se regeneran con el cuaderno 01 (no se suben)
+data/processed/*
+!data/processed/.gitkeep
+
+# Las tablas de salida sí se suben (el .gitignore de la raíz excluye *.csv)
+!outputs/**
+!outputs/**/*.csv
+
+# Archivos auxiliares de LaTeX
+latex/*.aux
+latex/*.log
+latex/*.out
+latex/*.toc
+latex/*.fls
+latex/*.fdb_latexmk
+latex/*.synctex.gz
+latex/*.bbl
+latex/*.blg
+
+.ipynb_checkpoints/
+__pycache__/

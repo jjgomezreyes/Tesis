@@ -1,0 +1,3 @@
+﻿Modelo,Diferencia ROC-AUC,IC 95 % ROC-AUC,Diferencia PR-AUC,IC 95 % PR-AUC
+Logística con todas las variables,-0.051310201799069935,"[-0.14, 0.03]",-0.00670247248102853,"[-0.10, 0.09]"
+Gradient boosting con todas las variables,-0.04012712765725729,"[-0.13, 0.04]",-0.0018557316972278278,"[-0.11, 0.11]"

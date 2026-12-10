@@ -1,0 +1,63 @@
+\clearpage
+\section{Cambios frente al borrador del 11 de noviembre de 2026}\label{anx:cambios}
+
+La tabla resume qué cambió, dónde y por qué, con referencia a la numeración de las observaciones del director
+(carta del 1 de diciembre de 2026).
+
+{\small
+\begin{longtable}{@{}p{2.6cm} p{6.6cm} p{5.6cm}@{}}
+\toprule
+Sección & Qué cambió & Por qué (observación) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Portada y encabezado & Título registrado (``Sistema Predictivo e Interpretable (XAI) SECOP'') y tipo de documento ``Trabajo de grado''. El subtítulo descriptivo puede retirarse si el programa lo exige. & 6 (título), 8 (tipo de documento, título en todo el documento) \\
+Resumen y abstract & Reescritos con las cifras corregidas; sin la frase sobre la revisión técnica; siglas desarrolladas; palabras clave con XAI e interpretabilidad. & 5.2, 8 (siglas, coherencia de cifras) \\
+1 Introducción & Pregunta que se puede responder con criterios medibles; vacío dicho frente a PACO y la guía de banderas rojas. & 6 (pregunta y vacío) \\
+2 Marco & Definición de trazabilidad; qué riesgo representa cada variable objetivo; Rudin (2019), Lundberg et~al. (2020), Fazekas et~al. (2016), Saito y Rehmsmeier (2015); hipótesis reformuladas con su $H_0$. & 2.5, 6 (riesgo, hipótesis, literatura) \\
+3 Objetivos & Modelos e interpretación en el centro; el tablero pasa a ser un producto generado desde el código. & 6 (título y énfasis) \\
+4.1 Fuentes & Portal, conjuntos y uso de cada base; datos personales y Ley~1581; procedencia de la base de ejecución marcada como pendiente. & 5.3 \\
+4.2 Preparación & Fechas leídas con formato explícito; deduplicación con llave de contrato; montos en texto convertidos; filas sin contrato excluidas; reglas sectoriales con \verb|\b| y orden explícito; categoría residual; crédito público aparte; pesos constantes de 2025 y salarios mínimos. & 1.1, 1.2, 1.3, 1.5, 1.6, 1.7 \\
+4.2 Cruce & Cruce de la base de ejecución con la unificada y comparación mensual de cobertura; meses sin cobertura excluidos. & 1.4, 5.4 \\
+4.3 Análisis & Índice compuesto definido, con componentes en el mismo sentido; ventana de la Ley de Garantías con fechas exactas, anticipación y ventana local; atípicos sobre el logaritmo dentro de modalidad y tipo; partición temporal en los modelos. & 2.4, 3, 4, 6 (hipótesis) \\
+5.1--5.2 & Tabla de calidad recalculada; tabla de cruce y de meses sin cobertura nuevas. & 1.3, 1.4, 5.4 \\
+5.3--5.5 & Todas las tablas con la misma base depurada y en pesos constantes; \% de contratos frente a \% del valor por sector; z-score sobre participaciones; concentración de proveedores (HHI). & 1.6, 1.7, 6 (z-score, proveedores), 7 \\
+5.6 Calendario político & Modelo reestimado sin meses sin cobertura; resultados episodio por episodio; días alrededor de cada ventana; mapa de calor año por mes en lugar de la descomposición STL. & 3, 7 (figuras 3 y 4) \\
+5.7 Atípicos & Sobre la base unificada, en logaritmo, por grupos y con atípicos inferiores; se retira el análisis de plazos. & 2.3, 4 \\
+5.8 Adiciones & Solo vigencias 2023--2025; sin variables posteriores a la firma; validación temporal; logística de referencia; PR-AUC, intervalos y precisión@$k$; matriz con \texttt{confusion\_matrix}. La cifra de 0.934 se retira. & 2.1 \\
+5.9 Validador & Sobre la base unificada con valores bien leídos; clase mayoritaria y exactitud balanceada; prueba de McNemar; reglas en salarios mínimos. & 2.2, 2.5(d) \\
+Modelo de plazo & Retirado: el plazo pactado se conoce desde la firma. & 2.3 \\
+5.10 Interpretabilidad & Explicaciones locales, comparación con modelos interpretables, estabilidad, SHAP sobre el logit con semilla fija y agrupado por variable original. & 2.4, 2.5 \\
+6 Discusión & Tres mecanismos del calendario político separados; relación con Drazen y Eslava (2010) reformulada; lenguaje de asociación, no causal. & 3, 8 (lenguaje causal) \\
+Figuras & Rehechas al tamaño final (texto $\geq$ 8~pt), en español, paleta apta para daltonismo, mismos colores por modalidad, pie con base, n y unidad. & 7 \\
+Tablas & Todas con fuente; las cifras del texto se generan desde los cuadernos. & 7, 8 \\
+Referencias & APA~7 completas; LACCEI con autores y DOI; trabajos de grado con autores, año y enlace (el título correcto del trabajo sobre salud de la Universidad del Rosario es otro); PACO y boletín del DANE con enlace; leyes con fecha, Diario Oficial y enlace; Decreto 1082, Ley 1581, IPC, Python y pandas. & 8 (citas y referencias) \\
+Informe de validación técnica & No se elaboró como documento independiente: la revisión del código es la que se hizo a partir de la retroalimentación del director, y esta tabla documenta cada corrección y su motivo. Se retiró del Resumen la frase sobre la revisión técnica. & 5.2 \\
+Correcciones de forma & Se revisaron una por una las del anexo de la carta. Las que corresponden a frases que siguen en el documento se aplicaron (siglas, escala única de valores, ``profundidad máxima'', modalidades nombradas, ecuaciones citadas, ampliación del periodo, ``2024--2025 (parcial)'', porcentajes sin espacio en inglés, límites de atípicos por grupo en el anexo~\ref{anx:limites}); las demás corresponden a frases o análisis que se reescribieron o retiraron. & Anexo de la carta \\
+Repositorio & Carpeta \texttt{v2\_reestructuracion} con nueve cuadernos en orden, README que dice qué produce cada uno, tablero HTML generado por código y sin nombres de personas. & 5.1, 6 (tablero), 8 (cuadernos) \\
+\end{longtable}
+}
+
+\section{Correspondencia de modalidades entre las dos bases}\label{anx:modalidades}
+
+{\small\tablainput{t00_correspondencia_modalidades}}
+\fuente{cuaderno \texttt{01\_limpieza}.}
+
+\section{Límites de atípicos por grupo comparable}\label{anx:limites}
+
+Límites del criterio intercuartílico en cada grupo de modalidad y tipo de contrato, en millones de pesos de
+2025. Un contrato es atípico superior si su valor supera el límite superior (severo si supera el límite
+severo) e inferior si está por debajo del límite inferior.
+
+{\small\tablainput{t12_limites_grupo}}
+\fuente{base unificada depurada, sin crédito público; cuaderno \texttt{05\_atipicos}.}
+
+\clearpage
+\section{Reglas del árbol validador de modalidad}\label{anx:reglas}
+
+Umbrales de valor en salarios mínimos del año de firma. El árbol se entrena con contratos de 2012--2021.
+
+\noindent\begin{minipage}{\linewidth}
+\small\VerbatimInput{../outputs/tablas/reglas_arbol_validador_ascii.txt}
+\end{minipage}

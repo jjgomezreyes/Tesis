@@ -1,0 +1,52 @@
+\section{Introducción}
+
+Entre 2012 y 2025 la Alcaldía de Montería, capital del departamento de Córdoba, firmó más de diez mil
+contratos registrados en el Sistema Electrónico para la Contratación Pública (SECOP)
+\citep{ley1150}. El SECOP es la plataforma oficial en la que las entidades estatales colombianas publican
+su actividad contractual: SECOP~I funcionó como un repositorio de publicación de documentos, y SECOP~II es
+una plataforma transaccional en la que el proceso se tramita en línea. Estos registros documentan la
+gestión de cuatro administraciones municipales (2012--2015, 2016--2019, 2020--2023 y 2024--2027) y son una
+de las fuentes de datos administrativos más extensas disponibles en el nivel local.
+
+Usarlos para responder preguntas de control exige resolver antes tres problemas de los datos. El primero es
+la heterogeneidad: las dos versiones del SECOP tienen estructuras de campos distintas y las mismas
+categorías se escriben de formas diferentes (15 etiquetas para siete modalidades de selección). El segundo
+es la calidad: en la base que se usa en este trabajo, \cifra{fechasInvertidas} fechas de firma de SECOP~II
+quedaron con el día y el mes invertidos al pasar por una hoja de cálculo, y \cifra{ejeValoresTexto} valores
+de la base de ejecución estaban guardados como texto. El tercero es la cobertura: la base consolidada no
+tiene contratos en \cifra{mesesSinCobertura} meses en que la Alcaldía sí contrató. Un modelo que no trate
+estos problemas confunde errores de registro con comportamiento real.
+
+\paragraph{Qué existe y qué falta.} Colombia cuenta con herramientas de seguimiento a la contratación. El
+Portal Anticorrupción de Colombia (PACO), de la Secretaría de Transparencia de la Presidencia, centraliza
+información de contratación y sanciones \citep{paco}, y la guía de banderas rojas de la
+\citet{ocp2024} propone 73 indicadores de riesgo calculables con datos abiertos. Estas herramientas
+operan sobre el agregado nacional y con indicadores fijos. Lo que no está disponible para una capital
+departamental como Montería es un sistema que (i) integre y depure su propio histórico de varias
+administraciones, documentando cada corrección, (ii) anticipe qué contratos merecen atención con modelos
+validados en el tiempo, y (iii) explique cada alerta de forma que un auditor la pueda verificar, que es el propósito de la
+inteligencia artificial explicable (XAI, por sus siglas en inglés). Ese es el aporte de este trabajo.
+
+\paragraph{Pregunta de investigación.} ¿En qué medida un sistema que integra y depura los registros de
+SECOP~I y SECOP~II de la Alcaldía de Montería (2012--2025) permite (a) medir la calidad y la cobertura de
+esos datos, (b) describir el gasto y su relación con el calendario político, y (c) anticipar, con modelos
+interpretables validados en el tiempo, los contratos que merecen revisión?
+
+La pregunta se responde con criterios medibles: para (a), la proporción de registros que el pipeline
+corrige y la proporción de contratos que se pueden seguir entre fuentes con una llave común (trazabilidad,
+sección~\ref{sec:definiciones}); para (b), los efectos estimados del calendario político con sus
+intervalos de confianza; para (c), el desempeño de los modelos en años que no vieron al entrenarse,
+comparado con referencias sencillas, y la estabilidad de sus explicaciones.
+
+\paragraph{Alcance.} El periodo de estudio es 2012--2025: se amplió frente al anteproyecto, que planteaba
+2014--2026, porque la base consolidada incluye los dos primeros años de la administración 2012--2015 y
+permite comparar cuatro periodos de gobierno; el último está incompleto. El cruce con indicadores de bienestar (necesidades básicas insatisfechas, NBI, e
+índice de pobreza multidimensional, IPM) se trata como limitación, porque el Departamento Administrativo
+Nacional de Estadística (DANE) solo los publica en el nivel municipal en años censales
+(sección~\ref{sec:limitaciones}).
+
+El documento se organiza así: la sección~\ref{sec:marco} presenta los antecedentes y las bases teóricas; la
+\ref{sec:objetivos}, los objetivos; la \ref{sec:metodologia}, los datos y la metodología; la
+\ref{sec:resultados}, los resultados; la \ref{sec:discusion}, la discusión y las limitaciones; y la
+\ref{sec:conclusiones}, las conclusiones. El anexo~\ref{anx:cambios} resume los cambios frente al borrador
+del 11 de noviembre de 2026.

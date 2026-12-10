@@ -1,0 +1,16 @@
+|--- el objeto NO contiene "prestacion"
+|   |--- valor <= 86.3 SMMLV
+|   |   |--- tipo != Arrendamiento
+|   |   |   |--- -> modalidad estimada: Minima cuantia
+|   |   |--- tipo = Arrendamiento
+|   |   |   |--- -> modalidad estimada: Contratacion directa
+|   |--- valor > 86.3 SMMLV
+|   |   |--- valor <= 847.2 SMMLV
+|   |   |   |--- tipo != Interventoria
+|   |   |   |   |--- -> modalidad estimada: Seleccion abreviada
+|   |   |   |--- tipo = Interventoria
+|   |   |   |   |--- -> modalidad estimada: Concurso de meritos
+|   |   |--- valor > 847.2 SMMLV
+|   |   |   |--- -> modalidad estimada: Licitacion publica
+|--- el objeto SI contiene "prestacion"
+|   |--- -> modalidad estimada: Contratacion directa

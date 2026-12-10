@@ -1,0 +1,104 @@
+\section{Marco teórico y antecedentes}\label{sec:marco}
+
+\subsection{Antecedentes}
+
+\paragraph{Indicadores de riesgo en compras públicas.} La línea de investigación más consolidada mide el
+riesgo de corrupción con indicadores objetivos construidos a partir de los propios datos de contratación:
+procesos con un único oferente, procedimientos no competitivos, concentración de proveedores o plazos
+atípicos. \citet{fazekas2016} propusieron un índice compuesto de riesgo con estos indicadores, y
+\citet{fazekas2020} los calcularon para 28 países europeos, mostrando que permiten comparar el riesgo
+entre entidades y en el tiempo. En Colombia, \citet{gallego2021} entrenaron modelos de aprendizaje
+automático sobre contratos del SECOP para anticipar incumplimientos y sobrecostos, y encontraron que las
+características observables al momento de la firma tienen poder predictivo útil para un sistema de alertas
+tempranas.
+
+\paragraph{Estudios colombianos con SECOP.} \citet{felizzola2022} catalogaron los errores de digitación en el
+valor y las adiciones de SECOP~I (ceros de más, separadores decimales mal ubicados, adiciones repetidas en
+la cuantía) y entrenaron clasificadores para detectarlos; ese catálogo orientó la limpieza de este trabajo.
+Entre los trabajos de grado revisados en la etapa de anteproyecto, \citet{rosario1} usó modelos de
+aprendizaje automático para anticipar la corrupción en la contratación pública colombiana como apoyo, y no
+reemplazo, del auditor; \citet{rosario2} predijo las adiciones en valor de los contratos del sector salud con
+modelos de regresión y ensambles de detección de anomalías, el antecedente más cercano al modelo de riesgo de
+adición de este trabajo; \citet{udistrital} compararon algoritmos de agrupamiento para reconocer patrones de
+corrupción, y \citet{unad2025} caracterizó entidades a partir de sus patrones transaccionales en SECOP~II con
+K-Means.
+
+\paragraph{Ciclo político-presupuestal.} \citet{shi2006} documentaron que el gasto público tiende a
+aumentar antes de las elecciones, sobre todo en países en desarrollo. Para municipios colombianos,
+\citet{drazen2010} encontraron que en años electorales los alcaldes recomponen el gasto hacia la inversión
+visible para el votante, sin aumentar necesariamente el total. En Colombia, además, la Ley~996 de 2005
+(Ley de Garantías) restringe la contratación directa desde cuatro meses antes de la primera vuelta
+presidencial hasta la segunda vuelta (art.~33) y prohíbe a los alcaldes celebrar convenios
+interadministrativos en los cuatro meses anteriores a cualquier elección (parágrafo del art.~38)
+\citep{ley996}.
+
+\paragraph{Interpretabilidad.} \citet{rudin2019} sostiene que, en decisiones de alto impacto, conviene usar
+modelos interpretables por construcción (lineales dispersos, árboles poco profundos) en lugar de explicar a
+posteriori modelos opacos, salvo que estos ganen claramente en desempeño. Los valores SHAP (\emph{SHapley Additive exPlanations})
+\citep{lundberg2017} descomponen cada predicción en la contribución de cada variable, y su versión para
+árboles permite pasar de explicaciones locales a una comprensión global del modelo \citep{lundberg2020}.
+
+\subsection{Bases teóricas}
+
+\paragraph{Gobernanza de datos y valor público.} La gobernanza de datos es el marco de responsabilidades y
+procesos que garantiza que los datos de una organización sean confiables y estén disponibles
+\citep{ladley2012}. En el sector público cumple también una función de rendición de cuentas
+\citep{bertot2010,janssen2016}. Según la teoría del valor público \citep{moore1995}, la gestión pública
+debe evaluarse por los resultados que genera para los ciudadanos; bajo el paradigma de gobierno como
+plataforma \citep{oreilly2011}, los datos del SECOP son una infraestructura que otros actores pueden usar
+si están normalizados. El Estándar de Datos para las Contrataciones Abiertas (OCDS, por sus siglas en
+inglés) ofrece el vocabulario común para esa normalización \citep{ocds}.
+
+\subsection{Definiciones operativas}\label{sec:definiciones}
+
+\begin{description}[leftmargin=0pt]
+\item[Trazabilidad.] Capacidad de seguir un mismo contrato entre las fuentes (SECOP~I, SECOP~II y base de
+ejecución) mediante una llave común, y de reconstruir cada cifra publicada desde el dato crudo a través de
+transformaciones documentadas y reproducibles. Se mide con la proporción de contratos que encuentran pareja
+entre fuentes y con la existencia de código que reproduce cada tabla y figura.
+\item[Modalidad de selección.] Procedimiento legal con el que se escoge al contratista
+\citep{ley1150,decreto1082}: licitación pública (regla general), selección abreviada (menor cuantía,
+subasta inversa, acuerdos marco), concurso de méritos (consultorías), mínima cuantía (montos que no superan
+el 10\,\% de la menor cuantía) y contratación directa (causales taxativas, como la prestación de servicios
+profesionales).
+\item[Adición.] Modificación que aumenta el valor inicial de un contrato; no puede superar el 50\,\% del valor
+inicial expresado en salarios mínimos \citep[art.~40, parágrafo]{ley80}.
+\item[Contrato atípico.] Contrato cuyo valor se aparta de manera extrema de los de su misma modalidad y tipo,
+según dos criterios robustos que deben coincidir (sección~\ref{sec:met-atipicos}).
+\end{description}
+
+\paragraph{Qué riesgo representa cada variable objetivo.} Ninguna de las variables que se modelan es, por
+sí misma, una irregularidad. Una \emph{adición} está permitida por la ley; lo que señala es que el valor
+inicial no reflejó el costo final, lo que la literatura asocia con planeación deficiente y riesgo de
+sobrecosto \citep{gallego2021}. Una \emph{modalidad distinta de la esperada} para la cuantía y el objeto
+señala el posible uso de un procedimiento menos competitivo que el que corresponde, uno de los indicadores
+de \citet{fazekas2020}. Un \emph{valor atípico} puede ser un error de registro \citep{felizzola2022} o un
+precio fuera de lo usual. En los tres casos el sistema produce \emph{alertas} para priorizar la revisión.
+
+\paragraph{Métodos estadísticos.} Para detectar atípicos se usan el rango intercuartílico (IQR, por sus siglas en inglés) \citep{tukey1977}
+y el z-score modificado \citep{iglewicz1993},
+\begin{equation}\label{eq:mz}
+M_i = \frac{0.6745\,(x_i - \tilde{x})}{\text{MAD}}, \qquad \text{MAD} = \operatorname{mediana}\left(\lvert x_i - \tilde{x}\rvert\right),
+\end{equation}
+donde $x_i$ es el logaritmo del valor del contrato $i$, $\tilde{x}$ la mediana de su grupo y MAD la
+desviación absoluta mediana; un contrato es atípico si $\lvert M_i\rvert > 3.5$. Para las series mensuales
+se usan modelos de conteo binomiales negativos, que admiten sobredispersión,
+$\operatorname{Var}(Y)=\mu+\alpha\mu^2$, con $\mu$ la media y $\alpha$ el parámetro de dispersión
+\citep{cameron2013}. Los modelos supervisados son la regresión logística, el gradient boosting
+\citep{friedman2001} y los árboles de decisión. Con clases desbalanceadas se reporta, además del área bajo
+la curva ROC (característica operativa del receptor; ROC-AUC), el área bajo la curva de precisión y sensibilidad (PR-AUC), que es más informativa cuando la
+clase positiva es rara \citep{saito2015}.
+
+\subsection{Hipótesis}\label{sec:hipotesis}
+
+\begin{description}[leftmargin=0pt]
+\item[H1 (calidad de los datos).] El índice compuesto de calidad de los registros (sección~\ref{sec:met-h1})
+presenta una tendencia monótona a lo largo de 2012--2025. $H_0$: la correlación de Spearman entre el año y
+el índice es cero.
+\item[H2 (calendario político).] El número mensual de contratos directos cambia en el último semestre de cada
+gobierno municipal y en las ventanas de la Ley de Garantías. $H_0$: las razones de tasas de incidencia
+(IRR) de esas variables son iguales a 1. Los intervalos de confianza (IC) se reportan al 95\,\%.
+\item[H3 (modelos).] (a) El modelo de riesgo de adición supera a una regresión logística sencilla sobre el
+valor y la modalidad. (b) El validador de modalidad supera a la clase mayoritaria (asignar siempre
+contratación directa). $H_0$: no hay diferencia de desempeño en los datos de prueba.
+\end{description}
