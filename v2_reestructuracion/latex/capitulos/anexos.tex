@@ -17,13 +17,14 @@ Resumen y abstract & Reescritos con las cifras corregidas; sin la frase sobre la
 1 Introducción & Pregunta que se puede responder con criterios medibles; vacío dicho frente a PACO y la guía de banderas rojas. & 6 (pregunta y vacío) \\
 2 Marco & Definición de trazabilidad; qué riesgo representa cada variable objetivo; Rudin (2019), Lundberg et~al. (2020), Fazekas et~al. (2016), Saito y Rehmsmeier (2015); hipótesis reformuladas con su $H_0$. & 2.5, 6 (riesgo, hipótesis, literatura) \\
 3 Objetivos & Modelos e interpretación en el centro; el tablero pasa a ser un producto generado desde el código. & 6 (título y énfasis) \\
-4.1 Fuentes & Portal, conjuntos y uso de cada base; datos personales y Ley~1581; procedencia de la base de ejecución marcada como pendiente. & 5.3 \\
+4.1 Fuentes & Portal, conjuntos y uso de cada base; fechas de descarga (julio y diciembre de 2026); obligatoriedad de SECOP~II desde abril de 2020; base de ejecución de SIA Observa; datos personales y Ley~1581; repositorio privado. & 1.4, 5.3 \\
+Base consolidada & Base original sin cambios; base de trabajo con fechas de firma corregidas y los contratos de SECOP~I de 2020 y de SECOP~II de agosto a diciembre de 2025 agregados desde datos.gov.co. & 1.3, 1.4 \\
 4.2 Preparación & Fechas leídas con formato explícito; deduplicación con llave de contrato; montos en texto convertidos; filas sin contrato excluidas; reglas sectoriales con \verb|\b| y orden explícito; categoría residual; crédito público aparte; pesos constantes de 2025 y salarios mínimos. & 1.1, 1.2, 1.3, 1.5, 1.6, 1.7 \\
-4.2 Cruce & Cruce de la base de ejecución con la unificada y comparación mensual de cobertura; meses sin cobertura excluidos. & 1.4, 5.4 \\
+4.2 Cruce & Cruce de la base de ejecución con la unificada y comparación mensual de cobertura; meses faltantes detectados y completados. & 1.4, 5.4 \\
 4.3 Análisis & Índice compuesto definido, con componentes en el mismo sentido; ventana de la Ley de Garantías con fechas exactas, anticipación y ventana local; atípicos sobre el logaritmo dentro de modalidad y tipo; partición temporal en los modelos. & 2.4, 3, 4, 6 (hipótesis) \\
-5.1--5.2 & Tabla de calidad recalculada; tabla de cruce y de meses sin cobertura nuevas. & 1.3, 1.4, 5.4 \\
+5.1--5.2 & Tabla de calidad recalculada; tabla de cruce nueva. & 1.3, 1.4, 5.4 \\
 5.3--5.5 & Todas las tablas con la misma base depurada y en pesos constantes; \% de contratos frente a \% del valor por sector; z-score sobre participaciones; concentración de proveedores (HHI). & 1.6, 1.7, 6 (z-score, proveedores), 7 \\
-5.6 Calendario político & Modelo reestimado sin meses sin cobertura; resultados episodio por episodio; días alrededor de cada ventana; mapa de calor año por mes en lugar de la descomposición STL. & 3, 7 (figuras 3 y 4) \\
+5.6 Calendario político & Modelo reestimado con la base completa; resultados episodio por episodio; días alrededor de cada ventana; mapa de calor año por mes en lugar de la descomposición STL. & 3, 7 (figuras 3 y 4) \\
 5.7 Atípicos & Sobre la base unificada, en logaritmo, por grupos y con atípicos inferiores; se retira el análisis de plazos. & 2.3, 4 \\
 5.8 Adiciones & Solo vigencias 2023--2025; sin variables posteriores a la firma; validación temporal; logística de referencia; PR-AUC, intervalos y precisión@$k$; matriz con \texttt{confusion\_matrix}. La cifra de 0.934 se retira. & 2.1 \\
 5.9 Validador & Sobre la base unificada con valores bien leídos; clase mayoritaria y exactitud balanceada; prueba de McNemar; reglas en salarios mínimos. & 2.2, 2.5(d) \\

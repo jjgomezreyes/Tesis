@@ -140,14 +140,16 @@ def _marcar_intervalos(fechas, intervalos):
 # ==============================================================================
 # Base unificada (SECOP I + SECOP II)
 # ==============================================================================
-def _leer_fecha_firma(df, reporte):
-    """Lee la fecha de firma con formato explícito según la fuente (obs. 1.3).
+def corregir_fecha_firma_original(df, reporte):
+    """Corrección de fechas aplicada a la base ORIGINAL al armar la base consolidada (obs. 1.3).
 
     SECOP I: viene como fecha y está bien.
     SECOP II: viene mezclada. Las guardadas como texto están en formato
     mes/día/año. Las que Excel convirtió a fecha tienen el día y el mes
     invertidos (todas tienen día <= 12, que es justo el caso en que la
     conversión ambigua es posible), así que se intercambian.
+    En la base consolidada estas fechas ya vienen corregidas; la función se
+    conserva para documentar la corrección en el cuaderno 01.
     """
     fecha = pd.Series(pd.NaT, index=df.index, dtype="datetime64[ns]")
     es_s1 = df["Origen Datos"].eq("SECOP I")
@@ -168,6 +170,13 @@ def _leer_fecha_firma(df, reporte):
     reporte["fechas_secop2_texto_mdy"] = int(m_txt.sum())
     reporte["fechas_secop2_invertidas_corregidas"] = int(m_inv.sum())
     reporte["fechas_secop2_que_cambian_de_mes"] = int((corregida.dt.month != leida.dt.month).sum())
+    reporte["fecha_firma_no_legible"] = int(fecha.isna().sum())
+    return fecha
+
+
+def _leer_fecha_firma(df, reporte):
+    """En la base consolidada todas las fechas de firma son fechas reales: se leen tal cual."""
+    fecha = pd.to_datetime(df["Fecha Firma"], errors="coerce")
     reporte["fecha_firma_no_legible"] = int(fecha.isna().sum())
     return fecha
 

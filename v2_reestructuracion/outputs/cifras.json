@@ -1,39 +1,39 @@
 {
  "accArbol": {
   "texto": "94.2\\,\\%",
-  "valor": 94.18081918081919
+  "valor": 94.22735346358793
  },
  "accArbolSeis": {
-  "texto": "95.9\\,\\%",
-  "valor": 95.87912087912088
+  "texto": "96.0\\,\\%",
+  "valor": 96.04795737122558
  },
  "accLogistica": {
-  "texto": "93.6\\,\\%",
-  "valor": 93.6063936063936
+  "texto": "93.9\\,\\%",
+  "valor": 93.8721136767318
  },
  "accMayoritaria": {
-  "texto": "84.2\\,\\%",
-  "valor": 84.24075924075925
+  "texto": "85.0\\,\\%",
+  "valor": 84.9911190053286
  },
  "alertas": {
-  "texto": "217",
-  "valor": 217
+  "texto": "185",
+  "valor": 185
  },
  "alertasInf": {
-  "texto": "74",
-  "valor": 74
+  "texto": "55",
+  "valor": 55
  },
  "alertasPrueba": {
   "texto": "42",
   "valor": 42
  },
  "alertasSup": {
-  "texto": "143",
-  "valor": 143
+  "texto": "130",
+  "valor": 130
  },
  "alphaCd": {
-  "texto": "0.459",
-  "valor": 0.45945566006530436
+  "texto": "0.499",
+  "valor": 0.4987418472126248
  },
  "anioMaxValor": {
   "texto": "2024",
@@ -52,24 +52,24 @@
   "valor": 0.11230545071461315
  },
  "atipIqrInf": {
-  "texto": "209",
-  "valor": 209
+  "texto": "153",
+  "valor": 153
  },
  "atipIqrSev": {
-  "texto": "53",
-  "valor": 53
+  "texto": "34",
+  "valor": 34
  },
  "atipIqrSup": {
-  "texto": "272",
-  "valor": 272
+  "texto": "237",
+  "valor": 237
  },
  "atipMzInf": {
-  "texto": "103",
-  "valor": 103
+  "texto": "83",
+  "valor": 83
  },
  "atipMzSup": {
-  "texto": "143",
-  "valor": 143
+  "texto": "130",
+  "valor": 130
  },
  "aucBoosting": {
   "texto": "0.74",
@@ -85,47 +85,47 @@
  },
  "balArbol": {
   "texto": "0.84",
-  "valor": 0.8397412339498928
+  "valor": 0.8386523750775426
  },
  "balArbolSeis": {
   "texto": "0.85",
-  "valor": 0.8510486673004964
+  "valor": 0.8507426261397806
  },
  "balLogistica": {
   "texto": "0.80",
-  "valor": 0.7989221530555464
+  "valor": 0.7978409009172873
  },
  "bpinSecopDos": {
-  "texto": "73.2\\,\\%",
-  "valor": 73.16441649713335
+  "texto": "75.4\\,\\%",
+  "valor": 75.44839255499154
  },
  "bpinSecopUno": {
   "texto": "99.9\\,\\%",
-  "valor": 99.87510407993338
+  "valor": 99.88416988416988
  },
  "cdPeriodoCuatro": {
-  "texto": "86.6\\,\\%",
-  "valor": 86.64772727272727
+  "texto": "87.6\\,\\%",
+  "valor": 87.62704374723818
  },
  "cdPeriodoDos": {
   "texto": "74.3\\,\\%",
   "valor": 74.30793157076205
  },
  "cdPeriodoTres": {
-  "texto": "82.2\\,\\%",
-  "valor": 82.20455168631752
+  "texto": "83.5\\,\\%",
+  "valor": 83.49490430027343
  },
  "cdPeriodoUno": {
   "texto": "60.5\\,\\%",
   "valor": 60.5412208936438
  },
  "cdTotal": {
-  "texto": "77.1\\,\\%",
-  "valor": 77.11291744197435
+  "texto": "78.4\\,\\%",
+  "valor": 78.38593327321912
  },
  "celdasZAlto": {
-  "texto": "18",
-  "valor": 18
+  "texto": "19",
+  "valor": 19
  },
  "cmFN": {
   "texto": "21",
@@ -148,52 +148,52 @@
   "valor": 10
  },
  "contratosAtipicos": {
-  "texto": "10\\,144",
-  "valor": 10144
+  "texto": "11\\,019",
+  "valor": 11019
  },
  "contratosCienciaTec": {
-  "texto": "157",
-  "valor": 157
+  "texto": "172",
+  "valor": 172
  },
  "contratosSecopDos": {
-  "texto": "5\\,407",
-  "valor": 5407
+  "texto": "5\\,910",
+  "valor": 5910
  },
  "contratosSecopUno": {
-  "texto": "4\\,804",
-  "valor": 4804
+  "texto": "5\\,180",
+  "valor": 5180
  },
  "creditoContratos": {
-  "texto": "15",
-  "valor": 15
+  "texto": "16",
+  "valor": 16
  },
  "creditoDosMilVeinticuatro": {
   "texto": "183.6",
   "valor": 183.57652271789962
  },
  "creditoPctTotal": {
-  "texto": "11.6\\,\\%",
-  "valor": 11.558800576135114
+  "texto": "12.0\\,\\%",
+  "valor": 12.033587982873982
  },
  "creditoValor": {
-  "texto": "496.1",
-  "valor": 496.10171109261483
+  "texto": "543.2",
+  "valor": 543.2444384316149
  },
  "desacuerdosDirecta": {
-  "texto": "121",
-  "valor": 121
+  "texto": "141",
+  "valor": 141
  },
  "desacuerdosTotal": {
-  "texto": "233",
-  "valor": 233
+  "texto": "260",
+  "valor": 260
  },
  "diasCreacionMediana": {
   "texto": "20",
   "valor": 20.0
  },
  "duplicadosEliminados": {
-  "texto": "14",
-  "valor": 14
+  "texto": "16",
+  "valor": 16
  },
  "ejeConAdicion": {
   "texto": "122",
@@ -228,8 +228,8 @@
   "valor": 1266
  },
  "eneroPromedio": {
-  "texto": "193.1",
-  "valor": 193.07692307692307
+  "texto": "179.4",
+  "valor": 179.35714285714286
  },
  "estabBoostRho": {
   "texto": "0.87",
@@ -248,8 +248,8 @@
   "valor": 4
  },
  "fechaFinSecopDos": {
-  "texto": "4.5\\,\\%",
-  "valor": 4.494174218605512
+  "texto": "4.1\\,\\%",
+  "valor": 4.111675126903553
  },
  "fechasCambianMes": {
   "texto": "1\\,520",
@@ -264,8 +264,8 @@
   "valor": 3739
  },
  "firmaPosteriorInicio": {
-  "texto": "99",
-  "valor": 99
+  "texto": "100",
+  "valor": 100
  },
  "fugaOrigenAdicion": {
   "texto": "42",
@@ -284,8 +284,8 @@
   "valor": 196
  },
  "hhiTotal": {
-  "texto": "42",
-  "valor": 41.93924326302597
+  "texto": "40",
+  "valor": 40.41733805865013
  },
  "icApBoosting": {
   "texto": "[0.05, 0.26]",
@@ -324,24 +324,24 @@
   "valor": "[-0.13, 0.04]"
  },
  "idRepetido": {
-  "texto": "505",
-  "valor": 505
+  "texto": "515",
+  "valor": 515
  },
  "incoherentesSecopDos": {
-  "texto": "0.1\\,\\%",
-  "valor": 0.14795635287590161
+  "texto": "0.2\\,\\%",
+  "valor": 0.1692047377326565
  },
  "incoherentesSecopUno": {
-  "texto": "1.9\\,\\%",
-  "valor": 1.8734388009991676
+  "texto": "1.7\\,\\%",
+  "valor": 1.7374517374517375
  },
  "indiceSecopDos": {
-  "texto": "4.9\\,\\%",
-  "valor": 4.938043277233216
+  "texto": "4.6\\,\\%",
+  "valor": 4.585448392554992
  },
  "indiceSecopUno": {
-  "texto": "2.5\\,\\%",
-  "valor": 2.4771024146544547
+  "texto": "2.3\\,\\%",
+  "valor": 2.3166023166023164
  },
  "inflacionAcumulada": {
   "texto": "85.6\\,\\%",
@@ -349,67 +349,67 @@
  },
  "irrGarantias": {
   "texto": "0.02",
-  "valor": 0.021697002166763582
+  "valor": 0.02114152654911062
  },
  "irrGarantiasLi": {
   "texto": "0.01",
-  "valor": 0.010691871453213493
+  "valor": 0.010563627134033485
  },
  "irrGarantiasLs": {
   "texto": "0.04",
-  "valor": 0.044029700982147014
+  "valor": 0.04231161694326917
  },
  "irrGarantiasOtras": {
-  "texto": "1.46",
-  "valor": 1.455354145908009
+  "texto": "1.49",
+  "valor": 1.4898742571252221
  },
  "irrLocal": {
-  "texto": "0.61",
-  "valor": 0.613366119744251
+  "texto": "0.57",
+  "valor": 0.5732166254409766
  },
  "irrLocalLi": {
-  "texto": "0.27",
-  "valor": 0.2653423176190627
+  "texto": "0.25",
+  "valor": 0.251970842421692
  },
  "irrLocalLs": {
-  "texto": "1.42",
-  "valor": 1.4178590140688916
+  "texto": "1.30",
+  "valor": 1.304029055600181
  },
  "irrPrevio": {
-  "texto": "55.79",
-  "valor": 55.78895985061245
+  "texto": "69.26",
+  "valor": 69.2563677904645
  },
  "irrPrevioLi": {
-  "texto": "23.56",
-  "valor": 23.561240998298405
+  "texto": "27.04",
+  "valor": 27.04439190478399
  },
  "irrPrevioLs": {
-  "texto": "132.10",
-  "valor": 132.09864630806274
+  "texto": "177.35",
+  "valor": 177.35449539464872
  },
  "irrUltSem": {
-  "texto": "0.44",
-  "valor": 0.44258859561268704
+  "texto": "0.47",
+  "valor": 0.47306761701793154
  },
  "irrUltSemLi": {
-  "texto": "0.24",
-  "valor": 0.2400948017614723
+  "texto": "0.25",
+  "valor": 0.2549977858490819
  },
  "irrUltSemLs": {
-  "texto": "0.82",
-  "valor": 0.8158638318251336
+  "texto": "0.88",
+  "valor": 0.8776271116466641
  },
  "irrUltSemTotal": {
-  "texto": "0.64",
-  "valor": 0.6441793362475522
+  "texto": "0.68",
+  "valor": 0.6849836502173785
  },
  "localesConAdicion": {
   "texto": "0",
   "valor": 0
  },
  "mcnemarEstadistico": {
-  "texto": "246.3",
-  "valor": 246.2640625
+  "texto": "246.7",
+  "valor": 246.7406876790831
  },
  "mcnemarP": {
   "texto": "<0.001",
@@ -420,12 +420,12 @@
   "valor": "logística sencilla (valor y modalidad)"
  },
  "mesesModelo": {
-  "texto": "160",
-  "valor": 160
+  "texto": "168",
+  "valor": 168
  },
  "mesesSinCobertura": {
-  "texto": "8",
-  "valor": 8
+  "texto": "0",
+  "valor": 0
  },
  "nEntrenamiento": {
   "texto": "1\\,895",
@@ -436,68 +436,68 @@
   "valor": 1266
  },
  "nValidadorEntren": {
-  "texto": "6\\,133",
-  "valor": 6133
+  "texto": "6\\,507",
+  "valor": 6507
  },
  "nValidadorPrueba": {
-  "texto": "4\\,004",
-  "valor": 4004
+  "texto": "4\\,504",
+  "valor": 4504
  },
  "pGarantias": {
   "texto": "<0.001",
   "valor": "<0.001"
  },
  "pGarantiasOtras": {
-  "texto": "0.016",
-  "valor": "0.016"
+  "texto": "0.013",
+  "valor": "0.013"
  },
  "pIndice": {
-  "texto": "0.39",
-  "valor": "0.39"
+  "texto": "0.57",
+  "valor": "0.57"
  },
  "pLocal": {
-  "texto": "0.253",
-  "valor": "0.253"
+  "texto": "0.185",
+  "valor": "0.185"
  },
  "pPrevio": {
   "texto": "<0.001",
   "valor": "<0.001"
  },
  "pUltSem": {
-  "texto": "0.009",
-  "valor": "0.009"
+  "texto": "0.018",
+  "valor": "0.018"
  },
  "pUltSemTotal": {
-  "texto": "0.005",
-  "valor": "0.005"
+  "texto": "0.021",
+  "valor": "0.021"
  },
  "pctAlertas": {
-  "texto": "2.1\\,\\%",
-  "valor": 2.1391955835962144
+  "texto": "1.7\\,\\%",
+  "valor": 1.6789182321444778
  },
  "pctContratosEducacion": {
-  "texto": "13.5\\,\\%",
-  "valor": 13.475872891329933
+  "texto": "13.3\\,\\%",
+  "valor": 13.34657756908073
  },
  "pctContratosResidual": {
   "texto": "56.7\\,\\%",
-  "valor": 56.68889760690467
+  "valor": 56.69134910601409
  },
  "pctContratosSalud": {
-  "texto": "14.4\\,\\%",
-  "valor": 14.378187524519419
+  "texto": "14.8\\,\\%",
+  "valor": 14.800433447715369
  },
  "pctContratosTransporte": {
-  "texto": "6.4\\,\\%",
-  "valor": 6.404472342094939
+  "texto": "6.3\\,\\%",
+  "valor": 6.31208235506592
  },
  "pctCruce": {
-  "texto": "90.0\\,\\%",
-  "valor": 90.04827737546631
+  "texto": "98.8\\,\\%",
+  "valor": 98.80403774412991
  },
  "pctCruceProveedor": {
-  "texto": "82.0\\,\\%",
-  "valor": 81.98376124643406
+  "texto": "91.1\\,\\%",
+  "valor": 91.06868553873161
  },
  "pctInicioAntesSinCorregir": {
   "texto": "56.2\\,\\%",
@@ -508,28 +508,28 @@
   "valor": 93.2
  },
  "pctIqrGlobalPesos": {
-  "texto": "16.0\\,\\%",
-  "valor": 15.979889589905364
+  "texto": "15.6\\,\\%",
+  "valor": 15.618477175787277
  },
  "pctResidual": {
   "texto": "56.6\\,\\%",
-  "valor": 56.60562138869846
+  "valor": 56.60955816050496
  },
  "pctValorEducacion": {
-  "texto": "18.5\\,\\%",
-  "valor": 18.47750015166787
+  "texto": "19.4\\,\\%",
+  "valor": 19.407337362966825
  },
  "pctValorResidual": {
-  "texto": "33.5\\,\\%",
-  "valor": 33.54364168483531
+  "texto": "32.8\\,\\%",
+  "valor": 32.81782193925734
  },
  "pctValorSalud": {
   "texto": "3.9\\,\\%",
-  "valor": 3.9256653400430706
+  "valor": 3.9391734846651114
  },
  "pctValorTransporte": {
-  "texto": "29.0\\,\\%",
-  "valor": 29.00178132758087
+  "texto": "28.2\\,\\%",
+  "valor": 28.17645244193463
  },
  "posEntrenamiento": {
   "texto": "88",
@@ -608,28 +608,28 @@
   "valor": 0.2692307692307692
  },
  "registrosCrudos": {
-  "texto": "10\\,225",
-  "valor": 10225
+  "texto": "11\\,106",
+  "valor": 11106
  },
  "registrosLimpios": {
-  "texto": "10\\,211",
-  "valor": 10211
+  "texto": "11\\,090",
+  "valor": 11090
  },
  "restoMax": {
-  "texto": "91.0",
-  "valor": 91.0
+  "texto": "95.0",
+  "valor": 95.0
  },
  "restoMin": {
-  "texto": "13.8",
-  "valor": 13.846153846153847
+  "texto": "13.6",
+  "valor": 13.571428571428571
  },
  "rezagosHac": {
   "texto": "6",
   "valor": 6
  },
  "rhoIndice": {
-  "texto": "0.25",
-  "valor": 0.24835164835164836
+  "texto": "0.16",
+  "valor": 0.16483516483516483
  },
  "rhoModelos": {
   "texto": "0.77",
@@ -648,36 +648,36 @@
   "valor": 0.2136752136752137
  },
  "topDiezTotal": {
-  "texto": "14.0\\,\\%",
-  "valor": 14.049648958320756
+  "texto": "13.7\\,\\%",
+  "valor": 13.659469025579067
  },
  "unificadaDosMilVeinticinco": {
-  "texto": "767",
-  "valor": 767
+  "texto": "1\\,270",
+  "valor": 1270
  },
  "valorMaxAnual": {
   "texto": "495.5",
   "valor": 495.48757431646226
  },
  "valorNoPositivo": {
-  "texto": "52",
-  "valor": 52
+  "texto": "55",
+  "valor": 55
  },
  "valorTotalConstante": {
-  "texto": "3.80",
-  "valor": 3.795880902716742
+  "texto": "3.97",
+  "valor": 3.9711567460260215
  },
  "valorTotalConstanteMM": {
-  "texto": "3\\,795.9",
-  "valor": 3795.880902716742
+  "texto": "3\\,971.2",
+  "valor": 3971.1567460260217
  },
  "valorTotalCorriente": {
-  "texto": "2.82",
-  "valor": 2.81517420629898
+  "texto": "2.97",
+  "valor": 2.96898783431375
  },
  "valorTotalCorrienteMM": {
-  "texto": "2\\,815.2",
-  "valor": 2815.17420629898
+  "texto": "2\\,969.0",
+  "valor": 2968.98783431375
  },
  "ventanaCatorce": {
   "texto": "5",

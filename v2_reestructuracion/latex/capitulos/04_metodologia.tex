@@ -1,8 +1,8 @@
 \section{Datos y metodología}\label{sec:metodologia}
 
 El estudio es cuantitativo y de tipo descriptivo-correlacional y predictivo. Se analizan todos los
-registros disponibles de la Alcaldía de Montería en las dos bases; como hay exclusiones documentadas y
-meses sin cobertura, no se trata de un censo, y los valores $p$ se interpretan como medidas de
+registros disponibles de la Alcaldía de Montería en las dos bases; como hay exclusiones documentadas, no
+se trata de un censo, y los valores $p$ se interpretan como medidas de
 compatibilidad de los datos con las hipótesis nulas bajo los modelos planteados. El proceso sigue las fases
 de CRISP-DM (\emph{Cross-Industry Standard Process for Data Mining}) \citep{wirth2000}. El procesamiento se implementó en Python~3.13 \citep{python} con pandas
 \citep{mckinney2010,pandas}, scikit-learn \citep{pedregosa2011}, statsmodels \citep{seabold2010} y shap
@@ -12,19 +12,25 @@ de CRISP-DM (\emph{Cross-Industry Standard Process for Data Mining}) \citep{wirt
 
 \paragraph{Base unificada (SECOP~I y SECOP~II, 2012--2025).} Es la base principal. Contiene
 \cifra{registrosCrudos} registros de la Alcaldía de Montería y 21 variables: \cifra{contratosSecopUno} de
-SECOP~I (2012--2019) y \cifra{contratosSecopDos} de SECOP~II (2020--2025), tras la depuración. Se obtuvo del
+SECOP~I (2012--2020) y \cifra{contratosSecopDos} de SECOP~II (2020--2025), tras la depuración. Se obtuvo del
 portal de datos abiertos del Estado colombiano (datos.gov.co), conjuntos \texttt{xvdy-vvsk} (SECOP~I) y
-\texttt{jbjy-vk9h} (SECOP~II), filtrando por la entidad. \pendiente{fecha de descarga de cada conjunto y
-fecha desde la que SECOP~II es obligatorio para la entidad, con su fuente.}
+\texttt{jbjy-vk9h} (SECOP~II), filtrando por la entidad, en julio de 2026. Esa descarga no tenía los contratos de SECOP~I de 2020 ni los
+de SECOP~II de agosto a diciembre de 2025. En diciembre de 2026 se descargaron de datos.gov.co (conjunto
+\texttt{f789-7hwg}, SECOP~I -- Procesos de Compra Pública, y conjunto \texttt{jbjy-vk9h}) y se agregaron
+con las mismas 21 variables, sin repetir los que ya estaban. La base resultante
+(\texttt{BASE DE DATOS consolidada.xlsx}) trae además las fechas de firma de SECOP~II corregidas
+(sección~\ref{sec:preparacion}); la descarga original se conserva sin cambios en el repositorio. Para la
+Alcaldía, como ciudad capital con nueva administración en 2020, el uso de SECOP~II fue obligatorio desde el 1
+de abril de 2020 \citep{cce2019a,cce2019b}; por eso los contratos hasta marzo de 2020 están en SECOP~I y los
+posteriores en SECOP~II, salvo unos pocos procesos de 2020 que empezaron en SECOP~I y terminaron allí.
 
 \paragraph{Base de ejecución (2016--2026).} Es complementaria. Contiene \cifra{ejeCrudos} filas y 28
 variables, entre ellas el valor inicial, las adiciones, las liberaciones, el rubro, el origen de los
 recursos, la causal de la contratación directa y los certificados (CDP) y registros presupuestales (RP)
 asociados. Solo se usa para el modelo de riesgo de adición y para medir la cobertura de la base unificada.
-\pendiente{procedencia de la base (de dónde, cómo y cuándo se obtuvo, qué cubre cada vigencia) y, si es
-interna de la Alcaldía, confirmación de la autorización para publicarla. Si no se puede documentar, el
-modelo de adiciones (sección~\ref{sec:res-adiciones}) se retira y la base se elimina del repositorio y de su
-historial.}
+Proviene del Sistema Integral de Auditoría (SIA Observa) de la Contraloría y fue suministrada por la
+Administración Municipal de Montería para complementar la información del SECOP. Como contiene datos de
+personas, se guarda en un repositorio privado y no se publica.
 
 \paragraph{Datos personales.} Las bases traen nombres y documentos de personas naturales (contratistas y
 supervisores). El análisis no los requiere: el documento del proveedor se reemplaza por un identificador
@@ -72,7 +78,9 @@ día menor o igual a 12. La fecha de inicio, que no es ambigua (año/mes/día), 
 estaban invertidas: leídas tal cual, el \cifra{pctInicioAntesSinCorregir} de esos contratos empezaba antes de
 firmarse; con el día y el mes intercambiados, el \cifra{pctInicioTreintaCorregidas} empieza en los 30 días
 siguientes a la firma, igual que las guardadas como texto. \cifra{fechasCambianMes} contratos cambian de mes
-con la corrección.
+con la corrección. La corrección se aplicó al construir la base de trabajo y se documenta sobre la descarga
+original. Como contraste externo, 16 contratos de agosto de 2025 están tanto en la descarga original como en
+la de diciembre de 2026, y en los 16 la fecha corregida coincide con la publicada en datos.gov.co.
 \item \textbf{Deduplicación.} En SECOP~I el identificador del contrato se repite entre procesos distintos (en
 2012, el identificador 12012 aparece en once registros con procesos, valores y proveedores diferentes). Por
 eso un duplicado se define como dos registros con la misma fuente, identificador, número de proceso,
@@ -91,8 +99,9 @@ palabra (\verb|\btic\b| no captura ``justicia'' ni ``logística''), evaluadas en
 público; agua potable y saneamiento; salud; educación; deporte y recreación; cultura; transporte y movilidad;
 ciencia, tecnología e información; agropecuario y desarrollo rural. El primer sector que coincide se queda con
 el contrato. Lo que ninguna regla clasifica queda en una categoría \emph{residual}, que no es un sector.
-\pendiente{validar las reglas con la muestra de 285 contratos de
-\nolinkurl{outputs/tablas/muestra_validacion_sectores.csv} y reportar la precisión por sector.}
+Para validarlas se dejó en el repositorio una muestra aleatoria estratificada de 285 contratos
+(\nolinkurl{outputs/tablas/muestra_validacion_sectores.csv}), que queda por etiquetar a mano
+(sección~\ref{sec:limitaciones}).
 \item \textbf{Crédito público.} Los empréstitos y pignoraciones financian gasto que después se contrata por
 otras vías; se reportan aparte y se excluyen de los totales de inversión.
 \end{enumerate}
@@ -143,7 +152,7 @@ fracción de días del mes en el último semestre de un gobierno municipal (juli
 2023); Garantías$_t$, la fracción de días en la ventana de la Ley de Garantías (25 de enero a 15 de junio de
 2014, 27 de enero a 17 de junio de 2018 y 29 de enero a 19 de junio de 2022); Previo$_t$, la fracción de
 días en los 14 días anteriores a cada ventana; Local$_t$, la fracción de días en los cuatro meses previos a
-las elecciones locales de octubre de 2015, 2019 y 2023; SECOPII$_t$, 1 desde 2020; y $D_{m,t}$, efectos fijos
+las elecciones locales de octubre de 2015, 2019 y 2023; SECOPII$_t$, 1 desde abril de 2020; y $D_{m,t}$, efectos fijos
 de mes. En las tablas de resultados, estas variables aparecen como ``Último semestre de gobierno'',
 ``Ventana de la Ley de Garantías'', ``14 días previos a la ventana'', ``Ventana local (convenios)'' y
 ``Cambio a SECOP~II''. Se reportan las razones de tasas de incidencia, $\text{IRR}=e^{\beta}$, con errores de Newey--West
@@ -204,7 +213,7 @@ automáticamente desde los cuadernos (archivo \texttt{cifras.tex}). El tablero s
 Cuaderno & Produce \\
 \midrule
 \texttt{01\_limpieza} & Bases limpias; tabla~\ref{tab:correcciones} \\
-\texttt{02\_cruce\_cobertura} & Tablas~\ref{tab:cruce} y~\ref{tab:sincobertura}; figura~\ref{fig:cobertura} \\
+\texttt{02\_cruce\_cobertura} & Tabla~\ref{tab:cruce}; figura~\ref{fig:cobertura} \\
 \texttt{03\_descriptivo} & Tablas~\ref{tab:calidad}, \ref{tab:anual}, \ref{tab:modalidad}, \ref{tab:sectores} y~\ref{tab:hhi}; figuras~\ref{fig:calidad} a~\ref{fig:zscore} \\
 \texttt{04\_calendario\_politico} & Tablas~\ref{tab:nb} y~\ref{tab:episodios}; figuras~\ref{fig:dias} y~\ref{fig:calor} \\
 \texttt{05\_atipicos} & Tabla~\ref{tab:atipicos}; figura~\ref{fig:atipicos} \\

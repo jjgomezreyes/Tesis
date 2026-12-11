@@ -39,7 +39,13 @@ cuaderno. Si se corrige un dato, se vuelven a correr los cuadernos y el document
 
 ## Las dos bases
 
-| Base | Hoja de `data/raw/BASE DE DATOS.xlsx` | Papel |
+La base de trabajo es `v2_reestructuracion/data/raw/BASE DE DATOS consolidada.xlsx`: la descarga original
+(julio de 2026, que sigue sin cambios en `data/raw/BASE DE DATOS.xlsx` de la raíz) con las fechas de firma de
+SECOP II corregidas, más los contratos de SECOP I de 2020 y de SECOP II de agosto a diciembre de 2025 (descargas de
+diciembre de 2026).
+La `Hoja1` viene de SIA Observa (Contraloría) y la suministró la Administración Municipal de Montería.
+
+| Base | Hoja | Papel |
 |---|---|---|
 | Unificada (SECOP I + SECOP II, 2012–2025) | `Base_Unificada_2012_2025` | **Principal**: calidad, descriptivo, calendario político, atípicos, validador de modalidad |
 | Ejecución (2016–2026) | `Hoja1` | **Complementaria**: solo el modelo de riesgo de adición y la medición de cobertura |
@@ -48,7 +54,7 @@ cuaderno. Si se corrige un dato, se vuelven a correr los cuadernos y el document
 
 | Cuaderno | Qué hace | Tablas y figuras del documento |
 |---|---|---|
-| `01_limpieza` | Corrige fechas invertidas de SECOP II, deduplica con llave de contrato, lee los montos en texto, excluye filas que no son contratos, clasifica sectores, pasa a pesos de 2025, anonimiza proveedores | Tabla 2; anexo B |
+| `01_limpieza` | Documenta la corrección de fechas de SECOP II (sobre la descarga original), deduplica con llave de contrato, lee los montos en texto, excluye filas que no son contratos, clasifica sectores, pasa a pesos de 2025, anonimiza proveedores | Tabla 2; anexo B |
 | `02_cruce_cobertura` | Cruza las dos bases y detecta los meses sin cobertura | Tablas 5 y 6; figura 2 |
 | `03_descriptivo` | Calidad de los datos (H1), contratación anual, modalidad, sectores, z-score sobre participación, concentración de proveedores | Tablas 4, 7, 8, 9 y 10; figuras 1, 3, 4, 5 y 6 |
 | `04_calendario_politico` | Modelo binomial negativo (H2), episodio por episodio, días alrededor de cada ventana, mapa de calor | Tablas 11 y 12; figuras 7 y 8 |
@@ -74,23 +80,17 @@ Toma unos dos minutos. Si no tienen LaTeX instalado, pueden subir la carpeta `la
 
 ## Pendientes del grupo
 
-Están marcados en rojo en el PDF con **[Pendiente: …]**:
+Quedan como trabajo futuro en el documento (no bloquean la entrega):
 
-1. **Procedencia de la `Hoja1`** (obs. 5.3): de dónde, cómo y cuándo se obtuvo; si es interna, la
-   autorización para publicarla. Si no se puede documentar, hay que retirar el modelo de adiciones y borrar
-   la base del repositorio **y de su historial**.
-2. **Fechas de descarga** de SECOP I y SECOP II, y completar los meses sin cobertura
-   (enero–marzo de 2020 y agosto–diciembre de 2025).
-3. **Validar las reglas sectoriales**: llenar la columna `sector_correcto` en
+1. **Validar las reglas sectoriales**: llenar la columna `sector_correcto` en
    `outputs/tablas/muestra_validacion_sectores.csv` (285 contratos). El cuaderno 03 calcula la precisión.
-4. **Leer los desacuerdos del validador**: llenar la columna `lectura` en
+2. **Leer los desacuerdos del validador**: llenar la columna `lectura` en
    `outputs/tablas/muestra_desacuerdos_validador.csv` (40 contratos).
-5. **Presupuesto anual de Montería en salarios mínimos**, para fijar los umbrales legales de cuantía.
-6. **Verificar el IPC** de `src/config.py` contra el anexo de series de empalme del DANE.
+3. **Presupuesto anual de Montería en salarios mínimos**, para fijar los umbrales legales de cuantía.
+4. **Verificar el IPC** de `src/config.py` contra el anexo de series de empalme del DANE.
 
 ## Datos personales
 
 Ninguna salida de esta carpeta (tablas, figuras, tablero, documento) contiene nombres ni documentos de
-personas. El documento del proveedor se reemplaza por un identificador anonimizado. Sin embargo, la base
-original en `data/raw/` sí los tiene y el repositorio es público: se recomienda hacerlo privado mientras se
-resuelve el pendiente 1.
+personas. El documento del proveedor se reemplaza por un identificador anonimizado. Las bases en `data/raw/` sí los tienen; por eso el
+repositorio es privado.

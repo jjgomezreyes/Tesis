@@ -3,7 +3,10 @@
 |   |   |--- tipo != Arrendamiento
 |   |   |   |--- -> modalidad estimada: Minima cuantia
 |   |   |--- tipo = Arrendamiento
-|   |   |   |--- -> modalidad estimada: Contratacion directa
+|   |   |   |--- sector != Sin clasificar (residual)
+|   |   |   |   |--- -> modalidad estimada: Minima cuantia
+|   |   |   |--- sector = Sin clasificar (residual)
+|   |   |   |   |--- -> modalidad estimada: Contratacion directa
 |   |--- valor > 86.3 SMMLV
 |   |   |--- valor <= 847.2 SMMLV
 |   |   |   |--- tipo != Interventoria

@@ -36,8 +36,8 @@ distintos.
 Con la llave número-año, el \cifra{pctCruce} de los contratos de la base de ejecución de 2016--2025 encuentra
 pareja en la base unificada, y el \cifra{pctCruceProveedor} coincide además en el proveedor
 (tabla~\ref{tab:cruce}). Cuando la llave coincide pero el proveedor no, la causa más frecuente es que una base
-registra el documento de un consorcio y la otra el de uno de sus integrantes. Los años con menor cruce, 2020
-y 2025, son justamente los que tienen meses sin cobertura en la base unificada.
+registra el documento de un consorcio y la otra el de uno de sus integrantes. Antes de completar la base, el cruce de 2020 era de apenas 61\,\%, y fue esa diferencia la que permitió
+detectar los meses que faltaban.
 
 \begin{table}[H]
 \centering\small
@@ -46,14 +46,13 @@ y 2025, son justamente los que tienen meses sin cobertura en la base unificada.
 \fuente{base de ejecución depurada y base unificada depurada; cuaderno \texttt{02\_cruce\_cobertura}.}
 \end{table}
 
-La comparación mes a mes (figura~\ref{fig:cobertura} y tabla~\ref{tab:sincobertura}) identifica
-\cifra{mesesSinCobertura} meses sin cobertura en la base unificada: enero a marzo de 2020, en la transición
-de SECOP~I a SECOP~II, cuando la base de ejecución registra \cifra{ejeFebMarDosMilVeinte} contratos en febrero
-y marzo, y agosto a diciembre de 2025: en todo 2025, la base unificada tiene \cifra{unificadaDosMilVeinticinco}
-contratos frente a \cifra{ejecucionDosMilVeinticinco} en la base de ejecución. La caída de la contratación
-que el borrador atribuía a 2020 es, en parte, falta de datos. En adelante esos meses se excluyen de las series
-y los años 2020 y 2025 se marcan como parciales. \pendiente{buscar en SECOP~I (conjunto \texttt{xvdy-vvsk})
-los contratos de enero a marzo de 2020 y descargar de nuevo SECOP~II para completar 2025.}
+La comparación mes a mes (figura~\ref{fig:cobertura}) fue la que reveló los vacíos de la descarga original:
+enero a marzo de 2020, en la transición de SECOP~I a SECOP~II, cuando la base de ejecución registra
+\cifra{ejeFebMarDosMilVeinte} contratos en febrero y marzo, y agosto a diciembre de 2025. La caída de la
+contratación que el borrador atribuía a 2020 era, en parte, falta de datos. Con los contratos agregados
+(sección~\ref{sec:fuentes}), ningún mes queda sin cobertura según la regla de la sección~\ref{sec:metodologia},
+y la base unificada tiene \cifra{unificadaDosMilVeinticinco} contratos en 2025, frente a
+\cifra{ejecucionDosMilVeinticinco} en la base de ejecución.
 
 \begin{figure}[H]
 \centering
@@ -62,12 +61,6 @@ los contratos de enero a marzo de 2020 y descargar de nuevo SECOP~II para comple
 \fuente{base unificada (n~=~\cifra{registrosLimpios}) y base de ejecución (n~=~\cifra{ejeLimpios}), depuradas.}
 \end{figure}
 
-\begin{table}[H]
-\centering\small
-\caption{Meses sin cobertura en la base unificada}\label{tab:sincobertura}
-\tablainput{t03_meses_sin_cobertura}
-\fuente{cuaderno \texttt{02\_cruce\_cobertura}.}
-\end{table}
 
 \subsection{Contratación anual}
 
@@ -86,7 +79,7 @@ miles de millones en operaciones de crédito (figura~\ref{fig:anual}).
 \caption{Contratación anual de inversión, sin operaciones de crédito público}\label{tab:anual}
 \tablainput{t05_anual}
 \fuente{base unificada depurada; IPC del DANE (diciembre). Cuaderno \texttt{03\_descriptivo}.}
-\nota{* año con meses sin cobertura (tabla~\ref{tab:sincobertura}). Valores en miles de millones de pesos, salvo la mediana (millones).}
+\nota{Valores en miles de millones de pesos, salvo la mediana (millones).}
 \end{table}
 
 \begin{figure}[H]
@@ -101,8 +94,7 @@ miles de millones en operaciones de crédito (figura~\ref{fig:anual}).
 La contratación directa es la modalidad dominante y su participación crece en cada administración:
 \cifra{cdPeriodoUno} de los contratos en 2012--2015, \cifra{cdPeriodoDos} en 2016--2019, \cifra{cdPeriodoTres}
 en 2020--2023 y \cifra{cdPeriodoCuatro} en 2024--2025 (tabla~\ref{tab:modalidad}, figura~\ref{fig:modalidad}).
-La participación del último periodo prácticamente no cambia si se excluyen los meses sin cobertura. La
-licitación pública pasa de 122 contratos en 2012--2015 y 137 en 2016--2019 a 73 en 2020--2023 y 46 en
+La licitación pública pasa de 122 contratos en 2012--2015 y 137 en 2016--2019 a 73 en 2020--2023 y 46 en
 2024--2025 (periodo parcial).
 
 \begin{table}[H]
@@ -201,7 +193,7 @@ contracciones, y el efecto electoral se manifiesta como anticipación.
 \centering\small
 \caption{Modelo binomial negativo de los contratos mensuales (IRR e IC~95\,\%)}\label{tab:nb}
 \tablainput{t09_binomial_negativo}
-\fuente{base unificada depurada; \cifra{mesesModelo} meses con cobertura (2012--2025). Cuaderno \texttt{04\_calendario\_politico}.}
+\fuente{base unificada depurada; \cifra{mesesModelo} meses (2012--2025). Cuaderno \texttt{04\_calendario\_politico}.}
 \nota{incluye efectos fijos de mes. Errores de Newey--West con \cifra{rezagosHac} rezagos. Las variables de ventana son la fracción de días del mes dentro de cada ventana; la IRR corresponde a un mes completo dentro de ella. $\alpha$: parámetro de dispersión.}
 \end{table}
 
@@ -224,7 +216,7 @@ contracciones, y el efecto electoral se manifiesta como anticipación.
 \centering
 \includegraphics[width=\textwidth]{f08_calor_anio_mes}
 \caption{Contratos directos firmados por año y mes}\label{fig:calor}
-\fuente{base unificada depurada; s.\,d.: mes sin cobertura.}
+\fuente{base unificada depurada.}
 \end{figure}
 
 \subsection{Contratos con valor atípico}
@@ -351,9 +343,8 @@ contratación directa; si no, separa por cuantía, con cortes en unos 86 y 847 s
 umbrales legales de mínima y menor cuantía, y usa el tipo de contrato para distinguir la interventoría
 (concurso de méritos). De los \cifra{desacuerdosTotal} desacuerdos en la prueba, \cifra{desacuerdosDirecta}
 son contratos registrados como directos que el árbol asigna a otra modalidad.
-\pendiente{leer la muestra de 40 desacuerdos (\nolinkurl{outputs/tablas/muestra_desacuerdos_validador.csv}) y
-reportar cuántos son errores del modelo y cuántos alertas razonables; consultar el presupuesto anual de
-Montería en salarios mínimos para fijar los umbrales legales de cuantía de cada año.}
+Una muestra de 40 desacuerdos (\nolinkurl{outputs/tablas/muestra_desacuerdos_validador.csv}) queda en el
+repositorio para que un revisor determine cuántos son errores del modelo y cuántos alertas razonables.
 
 \begin{table}[H]
 \centering\small

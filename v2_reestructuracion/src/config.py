@@ -13,7 +13,12 @@ import pandas as pd
 # ------------------------------------------------------------------------------
 RAIZ_V2 = Path(__file__).resolve().parents[1]          # v2_reestructuracion/
 RAIZ_REPO = RAIZ_V2.parent                              # Tesis/
-RUTA_BASE = RAIZ_REPO / "data" / "raw" / "BASE DE DATOS.xlsx"
+# Base de trabajo: la original (descarga de julio de 2026) con las fechas de firma de SECOP II
+# corregidas, más los contratos de SECOP I de 2020 y de SECOP II de agosto a diciembre de 2025
+# (descargas de diciembre de 2026 en datos.gov.co, conjuntos f789-7hwg y jbjy-vk9h).
+RUTA_BASE = RAIZ_V2 / "data" / "raw" / "BASE DE DATOS consolidada.xlsx"
+# Base original, sin tocar: solo se usa en el cuaderno 01 para documentar la corrección de fechas.
+RUTA_BASE_ORIGINAL = RAIZ_REPO / "data" / "raw" / "BASE DE DATOS.xlsx"
 HOJA_UNIFICADA = "Base_Unificada_2012_2025"
 HOJA_EJECUCION = "Hoja1"
 

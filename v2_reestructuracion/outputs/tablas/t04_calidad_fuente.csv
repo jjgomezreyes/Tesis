@@ -1,8 +1,8 @@
-﻿Indicador (% de registros),SECOP I (2012–2019),SECOP II (2020–2025),Prueba de diferencia entre fuentes
-Sin BPIN,99.87510407993338,73.16441649713335,"$\chi^2(1)$ = 1\,481.5; $p<0.001$"
-Sin fecha de fin,0.041631973355537054,4.494174218605512,$\chi^2(1)$ = 213.5; $p<0.001$
-Valor no positivo,0.5620316402997502,0.46236360273719257,$\chi^2(1)$ = 0.3; $p=0.571$
-Fechas incoherentes,1.8734388009991676,0.14795635287590161,$\chi^2(1)$ = 77.9; $p<0.001$
-Sin documento del proveedor,0.0,0.3329017939707786,$\chi^2(1)$ = 14.2; $p<0.001$
-Identificador repetido,10.241465445462115,0.0,$\chi^2(1)$ = 579.6; $p<0.001$
-Índice compuesto,2.4771024146544547,4.938043277233216,$\chi^2(1)$ = 41.7; $p<0.001$
+﻿Indicador (% de registros),SECOP I (2012–2020),SECOP II (2020–2025),Prueba de diferencia entre fuentes
+Sin BPIN,99.88416988416988,75.44839255499154,"$\chi^2(1)$ = 1\,442.2; $p<0.001$"
+Sin fecha de fin,0.03861003861003861,4.111675126903553,$\chi^2(1)$ = 210.1; $p<0.001$
+Valor no positivo,0.5405405405405406,0.4568527918781726,$\chi^2(1)$ = 0.2; $p=0.624$
+Fechas incoherentes,1.7374517374517375,0.1692047377326565,$\chi^2(1)$ = 74.2; $p<0.001$
+Sin documento del proveedor,0.0,0.3045685279187817,$\chi^2(1)$ = 14.0; $p<0.001$
+Identificador repetido,9.652509652509652,0.0,$\chi^2(1)$ = 595.2; $p<0.001$
+Índice compuesto,2.3166023166023164,4.585448392554992,$\chi^2(1)$ = 41.1; $p<0.001$

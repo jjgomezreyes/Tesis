@@ -1,3 +1,7 @@
+# Base consolidada y descarga complementaria sí se suben (repo privado)
+!data/raw/
+!data/raw/**
+
 # Bases intermedias: se regeneran con el cuaderno 01 (no se suben)
 data/processed/*
 !data/processed/.gitkeep
